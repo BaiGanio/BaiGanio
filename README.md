@@ -57,8 +57,12 @@
 </p>
 <!-- Built daily by .github/workflows/metrics.yml (scripts/metrics/generate.mjs) -->
 <p align="center">
-  <a href="https://user-badge.committers.top/bulgaria/BaiGanio"><img src="https://user-badge.committers.top/bulgaria/BaiGanio.svg" alt="committers.top rank" height="20"></a>
-  <img src="https://komarev.com/ghpvc/?username=BaiGanio&style=flat&color=blueviolet&base=5000&label=profile+views" alt="Profile views" height="20">
+  <a href="https://committers.top/bulgaria#BaiGanio">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./images/rank-dark.svg">
+      <img alt="committers.top: rank of BaiGanio among the most active GitHub users in Bulgaria, with a daily trend" src="./images/rank-light.svg">
+    </picture>
+  </a>
 </p>
 
 --- 

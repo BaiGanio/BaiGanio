@@ -15,7 +15,10 @@ const OUT_DIR = process.env.METRICS_OUT || 'images';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const HISTORY_FILE = path.join(HERE, 'history.json');
 const CLICKHOUSE = 'https://play.clickhouse.com/?user=play';
+const COUNTRY = process.env.METRICS_COUNTRY || 'bulgaria';   // committers.top list for the rank card
+const RANK_URL = 'https://committers.top/' + COUNTRY;
 if (!/^[A-Za-z0-9-]+$/.test(LOGIN)) throw new Error('Bad login: ' + LOGIN);
+if (!/^[a-z_]+$/.test(COUNTRY)) throw new Error('Bad country: ' + COUNTRY);
 
 // GitHub Octicons (MIT, https://github.com/primer/octicons), 16px.
 const ICONS = {
@@ -82,7 +85,7 @@ async function loadHistory() {
 
 // Re-reads the last two years from GH Archive (older years never change) and merges them into the cache.
 async function refreshHistory(history, nowYear) {
-  if (history.version !== HISTORY_VERSION) history = { years: {}, repos: [] };   // old cache shape: read everything again
+  if (history.version !== HISTORY_VERSION) history = { years: {}, repos: [], rank: history.rank };   // old cache shape: read everything again (keep rank history)
   const known = Object.keys(history.years).map(Number);
   const from = known.length ? Math.min(Math.max(...known), nowYear - 1) : 2008;
   const where = "actor_login = '" + LOGIN + "' AND created_at >= '" + from + "-01-01 00:00:00'";
@@ -115,11 +118,16 @@ async function fetchData(now) {
   let history = await loadHistory();
   try {
     history = await refreshHistory(history, nowYear);
-    await writeFile(HISTORY_FILE, JSON.stringify(history, null, 2) + '\n');
   } catch (err) {
     if (!Object.keys(history.years).length) throw err;
     console.warn('GH Archive refresh failed, using cached history: ' + err.message);
   }
+  try {
+    await refreshRank(history, now);
+  } catch (err) {
+    console.warn('committers.top refresh failed, using cached rank: ' + err.message);
+  }
+  await writeFile(HISTORY_FILE, JSON.stringify(history, null, 2) + '\n');
 
   const user = await gql('{ user(login:"' + LOGIN + '") { createdAt starredRepositories { totalCount } pullRequests { totalCount } issues { totalCount } } }');
   const prs = await paginate('pullRequests', '', 'additions deletions');
@@ -157,6 +165,7 @@ async function fetchData(now) {
   });
 
   return {
+    rank: history.rank,
     years,
     total: years.reduce((s, y) => s + y.total, 0),
     commits: years.reduce((s, y) => s + y.commits, 0),
@@ -171,6 +180,35 @@ async function fetchData(now) {
     deletions: prs.reduce((s, p) => s + p.deletions, 0),
     langCount,
   };
+}
+
+// Reads the committers.top country list (first table = public commits, past 12 months) and keeps one point per day.
+async function refreshRank(history, now) {
+  const res = await fetch(RANK_URL, { signal: AbortSignal.timeout(30000), headers: { 'User-Agent': 'readme-metrics' } });
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  const page = await res.text();
+  const table = page.slice(page.indexOf('<table'), page.indexOf('</table>'));
+  const rows = [...table.matchAll(/<tr id="([^"]+)">\s*<td>(\d+)\.<\/td>[\s\S]*?<\/td>\s*<td>(\d+)<\/td>/g)]
+    .map(m => ({ login: m[1], rank: Number(m[2]), contribs: Number(m[3]) }));
+  if (!rows.length) throw new Error('no rows found (page layout changed?)');
+  const i = rows.findIndex(r => r.login.toLowerCase() === LOGIN.toLowerCase());
+  const users = Number((page.match(/There are (?:<b>)?(\d+)(?:<\/b>)? total users/) || [])[1]) || null;
+  const generated = (page.match(/generated at (?:<code>)?(\d{4}-\d{2}-\d{2})/) || [])[1] || null;
+  const rank = history.rank || { points: [] };
+  const day = now.toISOString().slice(0, 10);
+  const point = i < 0 ? { d: day, rank: null, contribs: null } : { d: day, rank: rows[i].rank, contribs: rows[i].contribs };
+  rank.points = rank.points.filter(p => p.d !== day).concat(point).slice(-730);   // two years of daily points
+  Object.assign(rank, {
+    country: (page.match(/Most active GitHub users in ([^<]+)<\/title>/) || [])[1] || COUNTRY,
+    url: RANK_URL,
+    listed: rows.length,
+    users,
+    generated,
+    next: i > 0 ? { rank: rows[i - 1].rank, contribs: rows[i - 1].contribs } : null,
+    best: Math.min(...rank.points.filter(p => p.rank).map(p => p.rank), rank.best || Infinity),
+  });
+  if (!isFinite(rank.best)) rank.best = null;
+  history.rank = rank;
 }
 
 // Auto-fit: up to 20 years get one column each; past that, years are grouped so at most 10 columns remain.
@@ -318,6 +356,83 @@ function render(d, mode, fontCss, now) {
   return o.join('\n');
 }
 
+const RW = 880, RH = 136;
+
+// Rank card: committers.top place in the country list, with a daily trend line kept in history.json.
+function renderRank(r, mode, fontCss, now) {
+  const c = THEMES[mode];
+  const pts = r.points.filter(p => p.rank);
+  const last = r.points[r.points.length - 1];
+  const rank = last && last.rank;
+  const short = d => { const t = new Date(d + 'T00:00:00Z'); return t.getUTCDate() + ' ' + MONTHS[t.getUTCMonth()] + ' ' + t.getUTCFullYear(); };
+  const gold = mode === 'dark' ? ['#ffd666', '#d28e05'] : ['#f7c948', '#c98a00'];
+  const o = [];
+  o.push('<svg xmlns="http://www.w3.org/2000/svg" width="' + RW + '" height="' + RH + '" viewBox="0 0 ' + RW + ' ' + RH + '" font-family="SG, system-ui, sans-serif" role="img" aria-label="' +
+    esc(rank ? LOGIN + ' is #' + rank + ' of the most active GitHub users in ' + r.country + ' (committers.top)' : LOGIN + ' is not in the committers.top list for ' + r.country + ' today') + '">');
+  o.push('<style>' + fontCss + '</style>');
+  o.push('<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + gold[0] + '"/><stop offset="1" stop-color="' + gold[1] + '"/></linearGradient>' +
+    '<radialGradient id="glow"><stop offset="0" stop-color="' + gold[0] + '" stop-opacity="' + (mode === 'dark' ? 0.22 : 0.28) + '"/><stop offset="1" stop-color="' + gold[0] + '" stop-opacity="0"/></radialGradient>' +
+    '<clipPath id="card"><rect x="0.5" y="0.5" width="' + (RW - 1) + '" height="' + (RH - 1) + '" rx="12"/></clipPath></defs>');
+  o.push('<rect x="0.5" y="0.5" width="' + (RW - 1) + '" height="' + (RH - 1) + '" rx="12" fill="' + c.surf + '" stroke="' + c.border + '"/>');
+
+  // Medal: glow, two ribbons, gold disc with the rank
+  const mx = 84, my = 74;
+  o.push('<g clip-path="url(#card)"><circle cx="' + mx + '" cy="' + my + '" r="78" fill="url(#glow)"/>' +
+    '<path d="M' + (mx - 30) + ',-2 L' + (mx - 6) + ',-2 L' + (mx + 10) + ',' + (my - 30) + ' L' + (mx - 10) + ',' + (my - 26) + ' Z" fill="' + c.violet + '"/>' +
+    '<path d="M' + (mx + 30) + ',-2 L' + (mx + 6) + ',-2 L' + (mx - 10) + ',' + (my - 30) + ' L' + (mx + 10) + ',' + (my - 26) + ' Z" fill="' + c.series[0] + '"/></g>');
+  o.push('<circle cx="' + mx + '" cy="' + my + '" r="44" fill="url(#g)"/>');
+  o.push('<circle cx="' + mx + '" cy="' + my + '" r="37" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="2 3"/>');
+  o.push('<text x="' + mx + '" y="' + (my - 13) + '" font-size="9" font-weight="600" letter-spacing="1.5" fill="#ffffff" fill-opacity="0.9" text-anchor="middle">RANK</text>');
+  o.push('<text x="' + mx + '" y="' + (my + 17) + '" font-size="' + (rank && rank > 99 ? 24 : 30) + '" font-weight="600" fill="#ffffff" text-anchor="middle">' +
+    (rank ? '<tspan font-size="18" fill-opacity="0.85">#</tspan>' + rank : '—') + '</text>');
+
+  // Title
+  const tx = 154;
+  o.push('<text x="' + tx + '" y="46" font-size="18" font-weight="600" fill="' + c.ink + '">Most active GitHub users in ' + esc(r.country) + '</text>');
+  o.push('<text x="' + tx + '" y="66" font-size="12" fill="' + c.ink2 + '">committers.top · public commits in the past 12 months</text>');
+
+  // Stats
+  const stats = [];
+  if (last && last.contribs != null) stats.push([fmt(last.contribs), 'Commits, last 12 mo', c.ink]);
+  if (rank && r.users) {
+    const pct = rank / r.users * 100;
+    stats.push(['Top ' + (pct < 1 ? pct.toFixed(1) : Math.round(pct)) + '%', 'of ' + fmt(r.users) + ' users', c.up]);
+  }
+  if (rank && r.next) stats.push(['+' + fmt(r.next.contribs - last.contribs + 1), 'to reach #' + r.next.rank, c.series[1]]);
+  else if (rank === 1) stats.push(['Leader', 'Nobody ahead', c.series[3]]);
+  if (r.best) stats.push(['#' + r.best, 'Best rank', gold[1]]);
+  stats.forEach(([v, label, color], i) => {
+    const x = tx + i * 128;
+    if (i > 0) o.push('<line x1="' + (x - 14) + '" x2="' + (x - 14) + '" y1="86" y2="118" stroke="' + c.grid + '"/>');
+    o.push('<text x="' + x + '" y="102" font-size="18" font-weight="600" fill="' + color + '">' + esc(v) + '</text>');
+    o.push('<text x="' + x + '" y="118" font-size="11" fill="' + c.ink2 + '">' + esc(label) + '</text>');
+  });
+
+  // Trend: rank over time, #1 at the top
+  const sx0 = 664, sx1 = RW - 28, sy0 = 54, sy1 = 104;
+  o.push('<text x="' + sx1 + '" y="30" font-size="11" fill="' + c.ink2 + '" text-anchor="end">Updated ' + short(now.toISOString().slice(0, 10)) + '</text>');
+  o.push('<text x="' + sx0 + '" y="46" font-size="11" font-weight="600" fill="' + c.ink + '">Rank trend</text>');
+  o.push('<line x1="' + sx0 + '" x2="' + sx1 + '" y1="' + sy1 + '" y2="' + sy1 + '" stroke="' + c.axis + '"/>');
+  if (pts.length >= 2) {
+    const lo = Math.min(...pts.map(p => p.rank)), hi = Math.max(...pts.map(p => p.rank));
+    const t0 = Date.parse(pts[0].d), t1 = Date.parse(pts[pts.length - 1].d);
+    const X = p => sx0 + (t1 > t0 ? (Date.parse(p.d) - t0) / (t1 - t0) : 1) * (sx1 - sx0);
+    const Y = p => hi === lo ? (sy0 + sy1) / 2 : sy0 + 4 + (p.rank - lo) / (hi - lo) * (sy1 - sy0 - 8);
+    const line = pts.map(p => X(p).toFixed(1) + ',' + Y(p).toFixed(1)).join(' ');
+    o.push('<polygon points="' + sx0 + ',' + sy1 + ' ' + line + ' ' + sx1 + ',' + sy1 + '" fill="' + c.violet + '" fill-opacity="0.12"/>');
+    o.push('<polyline points="' + line + '" fill="none" stroke="' + c.violet + '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>');
+    const e = pts[pts.length - 1];
+    o.push('<circle cx="' + X(e).toFixed(1) + '" cy="' + Y(e).toFixed(1) + '" r="4" fill="' + c.violet + '" stroke="' + c.surf + '" stroke-width="2"/>');
+    o.push('<text x="' + sx0 + '" y="' + (sy1 + 16) + '" font-size="10" fill="' + c.ink2 + '">' + short(pts[0].d) + '</text>');
+    o.push('<text x="' + sx1 + '" y="' + (sy1 + 16) + '" font-size="10" fill="' + c.ink2 + '" text-anchor="end">best #' + lo + ' · worst #' + hi + '</text>');
+  } else {
+    o.push('<text x="' + ((sx0 + sx1) / 2) + '" y="' + (sy0 + 28) + '" font-size="11" fill="' + c.ink2 + '" text-anchor="middle">A new point is added every day</text>');
+    if (pts.length) o.push('<text x="' + sx0 + '" y="' + (sy1 + 16) + '" font-size="10" fill="' + c.ink2 + '">Tracking since ' + short(pts[0].d) + '</text>');
+  }
+  o.push('</svg>');
+  return o.join('\n');
+}
+
 async function fontCss() {
   const face = async weight => {
     const b64 = (await readFile(path.join(HERE, 'fonts', 'SpaceGrotesk-' + weight + '.woff2'))).toString('base64');
@@ -334,6 +449,11 @@ async function main() {
     const file = path.join(OUT_DIR, 'metrics-' + mode + '.svg');
     await writeFile(file, render(data, mode, css, now) + '\n');
     console.log('wrote ' + file);
+    if (data.rank) {
+      const rankFile = path.join(OUT_DIR, 'rank-' + mode + '.svg');
+      await writeFile(rankFile, renderRank(data.rank, mode, css, now) + '\n');
+      console.log('wrote ' + rankFile);
+    }
   }
 }
 

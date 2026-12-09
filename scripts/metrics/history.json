@@ -287,5 +287,24 @@
   ],
   "version": 3,
   "source": "GH Archive via https://play.clickhouse.com/?user=play",
-  "updated": "2026-12-09T11:07:42.793Z"
+  "updated": "2026-12-09T13:13:24.271Z",
+  "rank": {
+    "points": [
+      {
+        "d": "2026-12-09",
+        "rank": 28,
+        "contribs": 1648
+      }
+    ],
+    "country": "Bulgaria",
+    "url": "https://committers.top/bulgaria",
+    "listed": 256,
+    "users": 27358,
+    "generated": "2026-12-08",
+    "next": {
+      "rank": 27,
+      "contribs": 1680
+    },
+    "best": 28
+  }
 }
