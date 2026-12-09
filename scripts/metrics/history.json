@@ -21,8 +21,8 @@
       "commits": 1056,
       "prs": 83,
       "issues": 28,
-      "reviews": 66,
-      "comments": 21
+      "reviews": 0,
+      "comments": 87
     },
     "2018": {
       "pushes": 508,
@@ -285,7 +285,7 @@
     "kadrie/STD-IntroCSharpCourseProject-1801681029",
     "tatyana144/no-Name"
   ],
-  "version": 2,
+  "version": 3,
   "source": "GH Archive via https://play.clickhouse.com/?user=play",
-  "updated": "2026-12-09T11:01:39.167Z"
+  "updated": "2026-12-09T11:07:42.793Z"
 }
