@@ -1,0 +1,43 @@
+name: Update README metrics
+
+on:
+  schedule:
+    - cron: "17 3 * * *"   # every day, 03:17 UTC
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - "scripts/metrics/**"
+      - ".github/workflows/metrics.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: readme-metrics
+  cancel-in-progress: false
+
+jobs:
+  metrics:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build metrics SVGs
+        env:
+          # Optional secret METRICS_TOKEN (a PAT) also counts private work; else the built-in token is used.
+          GITHUB_TOKEN: ${{ secrets.METRICS_TOKEN || secrets.GITHUB_TOKEN }}
+        run: node scripts/metrics/generate.mjs
+
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add images/metrics-light.svg images/metrics-dark.svg
+          if git diff --cached --quiet; then echo "No change"; exit 0; fi
+          git commit -m "chore: update README metrics"
+          git push

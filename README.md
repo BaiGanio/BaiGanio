@@ -27,10 +27,8 @@
   <br>
   · · · <b>Respect the divercity of the species. We are all unique.</b> · · ·
 </p>
-<p align="center"> 
-  
-[![committers.top badge](https://user-badge.committers.top/bulgaria/BaiGanio.svg)](https://user-badge.committers.top/bulgaria/BaiGanio)
-
+<p align="center">
+  <a href="https://user-badge.committers.top/bulgaria/BaiGanio"><img src="https://user-badge.committers.top/bulgaria/BaiGanio.svg" alt="committers.top badge"></a>
 </p>
 <p align="center"> 
    <img src="https://komarev.com/ghpvc/?username=BaiGanio&style=for-the-badge&base=5000&color=blueviolet" alt="Portfolio Site" />
@@ -57,19 +55,13 @@
 <p align="center" style="font-size:16px; opacity:0.8;">
   ··· <strong>live GitHub insights</strong> ···
 </p>
-<!-- Copy-paste in your Readme.md file -->
-
- <picture>
-    <source 
-      media="(prefers-color-scheme: dark)" 
-      srcset="https://next.ossinsight.io/widgets/official/compose-user-dashboard-stats/thumbnail.png?user_id=10547588&image_size=auto&color_scheme=dark"
-    />
-    <img 
-      alt="Dashboard stats of @BaiGanio" 
-      src="https://next.ossinsight.io/widgets/official/compose-user-dashboard-stats/thumbnail.png?user_id=10547588&image_size=auto&color_scheme=light"
-    />
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./images/metrics-dark.svg">
+    <img alt="GitHub activity of BaiGanio: total contributions, stats, top languages and contributions per year" src="./images/metrics-light.svg">
   </picture>
-<!-- Made with [OSS Insight](https://ossinsight.io/) -->
+</p>
+<!-- Built daily by .github/workflows/metrics.yml (scripts/metrics/generate.mjs) -->
 
 --- 
 
