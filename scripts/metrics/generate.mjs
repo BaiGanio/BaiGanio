@@ -39,7 +39,7 @@ const THEMES = {
 // Stacked columns. Pushes are not in the chart (one push holds many commits, so stacking both would count twice); they are a stat row.
 const SERIES = [['commits', 'Commits'], ['prs', 'Pull requests'], ['issues', 'Issues'], ['reviews', 'Reviews'], ['comments', 'Comments']];
 const LINE = ['pushes', 'Pushes'];
-const HISTORY_VERSION = 2;
+const HISTORY_VERSION = 3;
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const W = 880, H = 480;
 
@@ -92,8 +92,9 @@ async function refreshHistory(history, nowYear) {
       "sumIf(push_distinct_size, event_type = 'PushEvent') AS commits, " +
       "countIf(event_type = 'PullRequestEvent' AND action = 'opened') AS prs, " +
       "countIf(event_type = 'IssuesEvent' AND action = 'opened') AS issues, " +
-      "countIf(event_type IN ('PullRequestReviewEvent', 'PullRequestReviewCommentEvent')) AS reviews, " +
-      "countIf(event_type IN ('IssueCommentEvent', 'CommitCommentEvent')) AS comments " +
+      // A review is one PullRequestReviewEvent; the inline comments inside a review are comments, not reviews.
+      "countIf(event_type = 'PullRequestReviewEvent') AS reviews, " +
+      "countIf(event_type IN ('IssueCommentEvent', 'CommitCommentEvent', 'PullRequestReviewCommentEvent')) AS comments " +
       'FROM github_events WHERE ' + where + ' GROUP BY y ORDER BY y'),
     clickhouse('SELECT DISTINCT repo_name AS r FROM github_events WHERE ' + where +
       " AND event_type IN ('PushEvent', 'PullRequestEvent', 'IssuesEvent', 'PullRequestReviewEvent', 'PullRequestReviewCommentEvent', 'IssueCommentEvent', 'CommitCommentEvent')"),
@@ -122,6 +123,12 @@ async function fetchData(now) {
 
   const user = await gql('{ user(login:"' + LOGIN + '") { createdAt starredRepositories { totalCount } pullRequests { totalCount } issues { totalCount } } }');
   const prs = await paginate('pullRequests', '', 'additions deletions');
+  // Issue and PR conversation comments, by year (the API has no per-year total for these)
+  const apiComments = {};
+  for (const n of await paginate('issueComments', '', 'createdAt')) {
+    const y = n.createdAt.slice(0, 4);
+    apiComments[y] = (apiComments[y] || 0) + 1;
+  }
   const repos = await paginate('repositories', ', ownerAffiliations:OWNER, isFork:false', 'stargazerCount primaryLanguage { name }');
   const langCount = {};
   for (const r of repos) if (r.primaryLanguage) langCount[r.primaryLanguage.name] = (langCount[r.primaryLanguage.name] || 0) + 1;
@@ -130,17 +137,20 @@ async function fetchData(now) {
   const yearList = [];
   for (let y = first; y <= nowYear; y++) yearList.push(y);
 
-  // Commits come from two places, and each one misses some:
-  // GH Archive keeps commits from deleted repos, but GitHub stopped sending commit counts in push events in 2025;
-  // the GitHub API knows only repos that still exist. So each year takes the larger of the two.
-  const apiCommits = await gql('{ user(login:"' + LOGIN + '") { ' + yearList.map(y => 'y' + y + ': contributionsCollection(from:"' + y +
-    '-01-01T00:00:00Z", to:"' + y + '-12-31T23:59:59Z") { totalCommitContributions }').join(' ') + ' } }');
+  // Commits, PRs, issues and reviews come from two places, and each one misses some:
+  // GH Archive keeps work in deleted repos, but it misses many events from 2025 on (and has no commit counts after
+  // GitHub changed push events); the GitHub API knows only repos that still exist. So each year takes the larger of the two.
+  const API_FIELDS = { commits: 'totalCommitContributions', prs: 'totalPullRequestContributions',
+    issues: 'totalIssueContributions', reviews: 'totalPullRequestReviewContributions' };
+  const apiYears = await gql('{ user(login:"' + LOGIN + '") { ' + yearList.map(y => 'y' + y + ': contributionsCollection(from:"' + y +
+    '-01-01T00:00:00Z", to:"' + y + '-12-31T23:59:59Z") { ' + Object.values(API_FIELDS).join(' ') + ' }').join(' ') + ' } }');
 
   const years = yearList.map(y => {
     const h = history.years[y] || {};
     const row = { year: y };
     for (const [k] of SERIES) row[k] = h[k] || 0;
-    row.commits = Math.max(h.commits || 0, apiCommits['y' + y].totalCommitContributions);
+    for (const [k, field] of Object.entries(API_FIELDS)) row[k] = Math.max(h[k] || 0, apiYears['y' + y][field]);
+    row.comments = Math.max(h.comments || 0, apiComments[y] || 0);
     row.pushes = h.pushes || 0;
     row.total = SERIES.reduce((s, [k]) => s + row[k], 0);
     return row;
