@@ -1,6 +1,9 @@
 #!/usr/bin/env node
 // Builds images/metrics-light.svg and images/metrics-dark.svg for the profile README.
 // Needs GITHUB_TOKEN. Runs every day from .github/workflows/metrics.yml.
+// Sources: the GitHub GraphQL API (stars, PRs, issues, languages) and GH Archive through the free
+// ClickHouse playground (public activity history, which survives deleted or private repos).
+// Past years are cached in scripts/metrics/history.json, so the card keeps its history if that service goes away.
 // Local run: GITHUB_TOKEN=$(gh auth token) node scripts/metrics/generate.mjs
 import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -10,16 +13,30 @@ const LOGIN = process.env.METRICS_USER || 'BaiGanio';
 const TOKEN = process.env.GITHUB_TOKEN;
 const OUT_DIR = process.env.METRICS_OUT || 'images';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
+const HISTORY_FILE = path.join(HERE, 'history.json');
+const CLICKHOUSE = 'https://play.clickhouse.com/?user=play';
+if (!/^[A-Za-z0-9-]+$/.test(LOGIN)) throw new Error('Bad login: ' + LOGIN);
+
+// GitHub Octicons (MIT, https://github.com/primer/octicons), 16px.
+const ICONS = {
+  "star": "<path d=\"M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Zm0 2.445L6.615 5.5a.75.75 0 0 1-.564.41l-3.097.45 2.24 2.184a.75.75 0 0 1 .216.664l-.528 3.084 2.769-1.456a.75.75 0 0 1 .698 0l2.77 1.456-.53-3.084a.75.75 0 0 1 .216-.664l2.24-2.183-3.096-.45a.75.75 0 0 1-.564-.41L8 2.694Z\"/>",
+  "repo": "<path d=\"M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z\"/>",
+  "pr": "<path d=\"M1.5 3.25a2.25 2.25 0 1 1 3 2.122v5.256a2.251 2.251 0 1 1-1.5 0V5.372A2.25 2.25 0 0 1 1.5 3.25Zm5.677-.177L9.573.677A.25.25 0 0 1 10 .854V2.5h1A2.5 2.5 0 0 1 13.5 5v5.628a2.251 2.251 0 1 1-1.5 0V5a1 1 0 0 0-1-1h-1v1.646a.25.25 0 0 1-.427.177L7.177 3.427a.25.25 0 0 1 0-.354ZM3.75 2.5a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Zm0 9.5a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Zm8.25.75a.75.75 0 1 0 1.5 0 .75.75 0 0 0-1.5 0Z\"/>",
+  "diff": "<path d=\"M8.75 1.75V5H12a.75.75 0 0 1 0 1.5H8.75v3.25a.75.75 0 0 1-1.5 0V6.5H4A.75.75 0 0 1 4 5h3.25V1.75a.75.75 0 0 1 1.5 0ZM4 13h8a.75.75 0 0 1 0 1.5H4A.75.75 0 0 1 4 13Z\"/>",
+  "issue": "<path d=\"M8 9.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z\"/><path d=\"M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0ZM1.5 8a6.5 6.5 0 1 0 13 0 6.5 6.5 0 0 0-13 0Z\"/>",
+  "review": "<path d=\"M1.75 1h12.5c.966 0 1.75.784 1.75 1.75v8.5A1.75 1.75 0 0 1 14.25 13H8.061l-2.574 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25v-8.5C0 1.784.784 1 1.75 1ZM1.5 2.75v8.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-8.5a.25.25 0 0 0-.25-.25H1.75a.25.25 0 0 0-.25.25Zm5.28 1.72a.75.75 0 0 1 0 1.06L5.31 7l1.47 1.47a.751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018l-2-2a.75.75 0 0 1 0-1.06l2-2a.75.75 0 0 1 1.06 0Zm2.44 0a.75.75 0 0 1 1.06 0l2 2a.75.75 0 0 1 0 1.06l-2 2a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042L10.69 7 9.22 5.53a.75.75 0 0 1 0-1.06Z\"/>",
+  "pulse": "<path d=\"M6 2c.306 0 .582.187.696.471L10 10.731l1.304-3.26A.751.751 0 0 1 12 7h3.25a.75.75 0 0 1 0 1.5h-2.742l-1.812 4.528a.751.751 0 0 1-1.392 0L6 4.77 4.696 8.03A.75.75 0 0 1 4 8.5H.75a.75.75 0 0 1 0-1.5h2.742l1.812-4.529A.751.751 0 0 1 6 2Z\"/>"
+};
 
 const THEMES = {
   light: { surf: '#ffffff', ink: '#191919', ink2: '#666666', grid: '#e7e7e7', axis: '#c2c2c2', border: 'rgba(11,11,11,0.12)',
-    up: '#006c10', down: '#c62f30', series: ['#257de0', '#f47230', '#00b894', '#f2a600'], other: '#a3a3a3' },
+    up: '#006c10', down: '#c62f30', series: ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac'], other: '#a3a3a3', violet: '#6a4ce2' },
   dark: { surf: '#0d1117', ink: '#efefef', ink2: '#9c9c9c', grid: '#262b33', axis: '#3d444d', border: 'rgba(255,255,255,0.12)',
-    up: '#53c556', down: '#eb6263', series: ['#338ced', '#e76624', '#00a888', '#d28e05'], other: '#6b6b6b' },
+    up: '#53c556', down: '#eb6263', series: ['#338ced', '#e76624', '#00a888', '#d28e05', '#e24d8b'], other: '#6b6b6b', violet: '#9887ef' },
 };
-const SERIES = [['commits', 'Commits'], ['prs', 'Pull requests'], ['issues', 'Issues'], ['reviews', 'Reviews'], ['other', 'Other']];
+const SERIES = [['pushes', 'Pushes'], ['prs', 'Pull requests'], ['issues', 'Issues'], ['reviews', 'Reviews'], ['comments', 'Comments']];
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-const W = 880, H = 410;
+const W = 880, H = 430;
 
 const fmt = n => n.toLocaleString('en-US');
 const compact = n => (n >= 10000 ? Math.round(n / 100) / 10 + 'K' : fmt(n));
@@ -48,42 +65,81 @@ async function paginate(field, args, nodeFields) {
   return nodes;
 }
 
+async function clickhouse(sql) {
+  const res = await fetch(CLICKHOUSE, { method: 'POST', body: sql + ' FORMAT JSON', signal: AbortSignal.timeout(60000) });
+  if (!res.ok) throw new Error('ClickHouse ' + res.status + ': ' + (await res.text()).slice(0, 300));
+  return (await res.json()).data;
+}
+
+async function loadHistory() {
+  try { return JSON.parse(await readFile(HISTORY_FILE, 'utf8')); } catch { return { years: {}, repos: [] }; }
+}
+
+// Re-reads the last two years from GH Archive (older years never change) and merges them into the cache.
+async function refreshHistory(history, nowYear) {
+  const known = Object.keys(history.years).map(Number);
+  const from = known.length ? Math.min(Math.max(...known), nowYear - 1) : 2008;
+  const where = "actor_login = '" + LOGIN + "' AND created_at >= '" + from + "-01-01 00:00:00'";
+  const [rows, repos] = await Promise.all([
+    clickhouse('SELECT toYear(created_at) AS y, ' +
+      "countIf(event_type = 'PushEvent') AS pushes, " +
+      "countIf(event_type = 'PullRequestEvent' AND action = 'opened') AS prs, " +
+      "countIf(event_type = 'IssuesEvent' AND action = 'opened') AS issues, " +
+      "countIf(event_type IN ('PullRequestReviewEvent', 'PullRequestReviewCommentEvent')) AS reviews, " +
+      "countIf(event_type IN ('IssueCommentEvent', 'CommitCommentEvent')) AS comments " +
+      'FROM github_events WHERE ' + where + ' GROUP BY y ORDER BY y'),
+    clickhouse('SELECT DISTINCT repo_name AS r FROM github_events WHERE ' + where +
+      " AND event_type IN ('PushEvent', 'PullRequestEvent', 'IssuesEvent', 'PullRequestReviewEvent', 'PullRequestReviewCommentEvent', 'IssueCommentEvent', 'CommitCommentEvent')"),
+  ]);
+  for (let y = from; y <= nowYear; y++) delete history.years[y];
+  for (const r of rows) {
+    history.years[r.y] = { pushes: Number(r.pushes), prs: Number(r.prs), issues: Number(r.issues), reviews: Number(r.reviews), comments: Number(r.comments) };
+  }
+  history.repos = [...new Set([...history.repos, ...repos.map(x => x.r)])].sort();
+  history.source = 'GH Archive via ' + CLICKHOUSE;
+  history.updated = new Date().toISOString();
+  return history;
+}
+
 async function fetchData(now) {
+  const nowYear = now.getUTCFullYear();
+  let history = await loadHistory();
+  try {
+    history = await refreshHistory(history, nowYear);
+    await writeFile(HISTORY_FILE, JSON.stringify(history, null, 2) + '\n');
+  } catch (err) {
+    if (!Object.keys(history.years).length) throw err;
+    console.warn('GH Archive refresh failed, using cached history: ' + err.message);
+  }
+
   const user = await gql('{ user(login:"' + LOGIN + '") { createdAt starredRepositories { totalCount } pullRequests { totalCount } issues { totalCount } } }');
-  const first = new Date(user.createdAt).getUTCFullYear();
-  const yearList = [];
-  for (let y = first; y <= now.getUTCFullYear(); y++) yearList.push(y);
-
-  // One query, one alias per year (a contributionsCollection can span one year at most).
-  const fields = yearList.map(y => 'y' + y + ': contributionsCollection(from:"' + y + '-01-01T00:00:00Z", to:"' + y + '-12-31T23:59:59Z") { ' +
-    'totalCommitContributions totalPullRequestContributions totalIssueContributions totalPullRequestReviewContributions contributionCalendar { totalContributions } }').join(' ');
-  const perYear = await gql('{ user(login:"' + LOGIN + '") { ' + fields + ' } }');
-  const years = yearList.map(y => {
-    const c = perYear['y' + y];
-    const row = { year: y, commits: c.totalCommitContributions, prs: c.totalPullRequestContributions,
-      issues: c.totalIssueContributions, reviews: c.totalPullRequestReviewContributions, total: c.contributionCalendar.totalContributions };
-    // "Other" = what the calendar counts beyond the four typed totals: private work, new repos.
-    row.other = Math.max(0, row.total - row.commits - row.prs - row.issues - row.reviews);
-    return row;
-  });
-
   const prs = await paginate('pullRequests', '', 'additions deletions');
-  const repos = await paginate('repositories', ', ownerAffiliations:OWNER, isFork:false',
-    'stargazerCount languages(first:10, orderBy:{field:SIZE, direction:DESC}) { edges { size node { name } } }');
-  const langBytes = {};
-  for (const r of repos) for (const e of r.languages.edges) langBytes[e.node.name] = (langBytes[e.node.name] || 0) + e.size;
+  const repos = await paginate('repositories', ', ownerAffiliations:OWNER, isFork:false', 'stargazerCount primaryLanguage { name }');
+  const langCount = {};
+  for (const r of repos) if (r.primaryLanguage) langCount[r.primaryLanguage.name] = (langCount[r.primaryLanguage.name] || 0) + 1;
+
+  const first = Math.min(new Date(user.createdAt).getUTCFullYear(), ...Object.keys(history.years).map(Number));
+  const years = [];
+  for (let y = first; y <= nowYear; y++) {
+    const h = history.years[y] || {};
+    const row = { year: y };
+    for (const [k] of SERIES) row[k] = h[k] || 0;
+    row.total = SERIES.reduce((s, [k]) => s + row[k], 0);
+    years.push(row);
+  }
 
   return {
     years,
     total: years.reduce((s, y) => s + y.total, 0),
     stars: repos.reduce((s, r) => s + r.stargazerCount, 0),
     starred: user.starredRepositories.totalCount,
+    contributedTo: history.repos.length,
     pullRequests: user.pullRequests.totalCount,
     issues: user.issues.totalCount,
     reviews: years.reduce((s, y) => s + y.reviews, 0),
     additions: prs.reduce((s, p) => s + p.additions, 0),
     deletions: prs.reduce((s, p) => s + p.deletions, 0),
-    langBytes,
+    langCount,
   };
 }
 
@@ -110,8 +166,8 @@ function niceScale(max) {
   return { step, top: Math.ceil(Math.max(max, 1) / step) * step };
 }
 
-function topLanguages(langBytes) {
-  const all = Object.entries(langBytes).sort((a, b) => b[1] - a[1]);
+function topLanguages(langCount) {
+  const all = Object.entries(langCount).sort((a, b) => b[1] - a[1]);
   const sum = all.reduce((s, [, v]) => s + v, 0) || 1;
   const top = all.slice(0, 4).map(([name, v]) => [name, v / sum]);
   const rest = all.slice(4).reduce((s, [, v]) => s + v, 0) / sum;
@@ -126,20 +182,30 @@ function render(d, mode, fontCss, now) {
   const updated = now.getUTCDate() + ' ' + MONTHS[now.getUTCMonth()] + ' ' + now.getUTCFullYear();
   const o = [];
   o.push('<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" font-family="SG, system-ui, sans-serif" role="img" aria-label="' +
-    esc(LOGIN + ' GitHub activity: ' + fmt(d.total) + ' contributions since ' + d.years[0].year) + '">');
+    esc(LOGIN + ' GitHub activity: ' + fmt(d.total) + ' public events since ' + d.years[0].year) + '">');
   o.push('<style>' + fontCss + '</style>');
   o.push('<rect x="0.5" y="0.5" width="' + (W - 1) + '" height="' + (H - 1) + '" rx="12" fill="' + c.surf + '" stroke="' + c.border + '"/>');
   o.push('<text x="28" y="42" font-size="18" font-weight="600" fill="' + c.ink + '">' + esc(LOGIN) + ' · GitHub activity</text>');
   o.push('<text x="' + (W - 28) + '" y="42" font-size="12" fill="' + c.ink2 + '" text-anchor="end">Updated ' + updated + ' · since ' + d.years[0].year + '</text>');
 
   // Left: hero number + stat rows
-  o.push('<text x="28" y="82" font-size="12" fill="' + c.ink2 + '">Total contributions</text>');
+  const icon = (name, x, y, color) => '<g transform="translate(' + x + ',' + y + ')" fill="' + color + '">' + ICONS[name] + '</g>';
+  o.push(icon('pulse', 28, 70, c.ink2));
+  o.push('<text x="50" y="82" font-size="12" fill="' + c.ink2 + '">Public activity</text>');
   o.push('<text x="26" y="128" font-size="46" font-weight="600" fill="' + c.ink + '">' + fmt(d.total) + '</text>');
-  const rows = [['Stars earned', fmt(d.stars)], ['Starred repos', fmt(d.starred)], ['Pull requests', fmt(d.pullRequests)],
-    ['PR code changes', null], ['Issues', fmt(d.issues)], ['Code reviews', fmt(d.reviews)]];
-  rows.forEach(([label, value], i) => {
-    const y = 168 + i * 26;
-    o.push('<text x="28" y="' + y + '" font-size="13" fill="' + c.ink2 + '">' + label + '</text>');
+  const rows = [
+    ['star', c.series[3], 'Starred repos', fmt(d.starred)],
+    ['star', c.series[3], 'Stars earned', fmt(d.stars)],
+    ['repo', c.violet, 'Repos worked in', fmt(d.contributedTo)],
+    ['pr', c.series[1], 'Pull requests', fmt(d.pullRequests)],
+    ['diff', c.series[1], 'PR code changes', null],
+    ['issue', c.series[2], 'Issues', fmt(d.issues)],
+    ['review', c.series[3], 'Code reviews', fmt(d.reviews)],
+  ];
+  rows.forEach(([ic, color, label, value], i) => {
+    const y = 170 + i * 25;
+    o.push(icon(ic, 28, y - 12, color));
+    o.push('<text x="52" y="' + y + '" font-size="13" fill="' + c.ink2 + '">' + label + '</text>');
     if (value !== null) {
       o.push('<text x="320" y="' + y + '" font-size="13" font-weight="600" fill="' + c.ink + '" text-anchor="end">' + value + '</text>');
     } else {
@@ -150,9 +216,9 @@ function render(d, mode, fontCss, now) {
   });
 
   // Left bottom: language bar + legend
-  const langs = topLanguages(d.langBytes);
+  const langs = topLanguages(d.langCount);
   const langColor = i => (i < 4 ? c.series[i] : c.other);
-  o.push('<text x="28" y="' + (H - 84) + '" font-size="12" fill="' + c.ink2 + '">Languages (by code size)</text>');
+  o.push('<text x="28" y="' + (H - 84) + '" font-size="12" fill="' + c.ink2 + '">Languages (main language per repo)</text>');
   let x = 28;
   langs.forEach(([, p], i) => {
     const w = Math.max(p * 292 - 2, 1);
@@ -171,8 +237,8 @@ function render(d, mode, fontCss, now) {
   // Right: stacked columns per year
   const px0 = 410, px1 = W - 28, py0 = 132, py1 = H - 48;
   const { buckets, grouped, group } = bucketYears(d.years);
-  o.push('<text x="372" y="82" font-size="13" font-weight="600" fill="' + c.ink + '">Contributions per ' + (grouped ? group + ' years' : 'year') + '</text>');
-  o.push('<text x="' + (W - 28) + '" y="82" font-size="11" fill="' + c.ink2 + '" text-anchor="end">Other = private work, new repos</text>');
+  o.push('<text x="372" y="82" font-size="13" font-weight="600" fill="' + c.ink + '">Activity per ' + (grouped ? group + ' years' : 'year') + '</text>');
+  o.push('<text x="' + (W - 28) + '" y="82" font-size="11" fill="' + c.ink2 + '" text-anchor="end">Public events · GH Archive</text>');
   let kx = 372;
   SERIES.forEach(([, label], i) => {
     o.push('<circle cx="' + (kx + 4) + '" cy="100" r="4" fill="' + colors[i] + '"/><text x="' + (kx + 13) + '" y="104" font-size="12" fill="' + c.ink2 + '">' + label + '</text>');
