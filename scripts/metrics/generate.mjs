@@ -36,7 +36,7 @@ const THEMES = {
   dark: { surf: '#0d1117', ink: '#efefef', ink2: '#9c9c9c', grid: '#262b33', axis: '#3d444d', border: 'rgba(255,255,255,0.12)',
     up: '#53c556', down: '#eb6263', series: ['#338ced', '#e76624', '#00a888', '#d28e05', '#e24d8b'], other: '#6b6b6b', violet: '#9887ef' },
 };
-// Stacked columns. Pushes are drawn as a line on top: one push can hold many commits, so stacking both would count twice.
+// Stacked columns. Pushes are not in the chart (one push holds many commits, so stacking both would count twice); they are a stat row.
 const SERIES = [['commits', 'Commits'], ['prs', 'Pull requests'], ['issues', 'Issues'], ['reviews', 'Reviews'], ['comments', 'Comments']];
 const LINE = ['pushes', 'Pushes'];
 const HISTORY_VERSION = 2;
@@ -259,19 +259,16 @@ function render(d, mode, fontCss, now) {
   // Right: stacked columns per year
   const px0 = 410, px1 = W - 28, py0 = 132, py1 = H - 48;
   const { buckets, grouped, group } = bucketYears(d.years);
-  o.push('<text x="372" y="82" font-size="13" font-weight="600" fill="' + c.ink + '">Activity per ' + (grouped ? group + ' years' : 'year') + '</text>');
+  o.push('<text x="372" y="82" font-size="13" font-weight="600" fill="' + c.ink + '">Contributions per ' + (grouped ? group + ' years' : 'year') + '</text>');
   o.push('<text x="' + (W - 28) + '" y="82" font-size="11" fill="' + c.ink2 + '" text-anchor="end">GH Archive + GitHub API</text>');
   let kx = 372;
   SERIES.forEach(([, label], i) => {
     o.push('<circle cx="' + (kx + 4) + '" cy="100" r="4" fill="' + colors[i] + '"/><text x="' + (kx + 13) + '" y="104" font-size="12" fill="' + c.ink2 + '">' + label + '</text>');
     kx += 13 + label.length * 6.4 + 14;
   });
-  kx += 6;
-  o.push('<line x1="' + kx + '" x2="' + (kx + 12) + '" y1="100" y2="100" stroke="' + c.violet + '" stroke-width="2" stroke-linecap="round"/>' +
-    '<text x="' + (kx + 17) + '" y="104" font-size="12" fill="' + c.ink2 + '">' + LINE[1] + '</text>');
 
   const dense = buckets.length > 14;
-  const { step, top } = niceScale(Math.max(...buckets.map(b => Math.max(b.total, b[LINE[0]]))));
+  const { step, top } = niceScale(Math.max(...buckets.map(b => b.total)));
   const yOf = v => py1 - (v / top) * (py1 - py0);
   for (let t = 0; t <= top; t += step) {
     o.push('<line x1="' + px0 + '" x2="' + px1 + '" y1="' + yOf(t) + '" y2="' + yOf(t) + '" stroke="' + (t === 0 ? c.axis : c.grid) + '"/>');
@@ -279,7 +276,7 @@ function render(d, mode, fontCss, now) {
   }
   const band = (px1 - px0) / buckets.length;
   const cw = Math.min(24, Math.floor(band * 0.6));
-  const capLabels = [];   // drawn after the pushes line, with a surface halo, so the line never hides a number
+  const capLabels = [];
   const maxIdx = buckets.reduce((m, b, i) => (b.total > buckets[m].total ? i : m), 0);
   buckets.forEach((b, i) => {
     const cx = px0 + band * i + band / 2, x0 = cx - cw / 2;
@@ -300,16 +297,11 @@ function render(d, mode, fontCss, now) {
       base = yTop;
     });
     if (!dense || i === buckets.length - 1 || i === maxIdx) {
-      const labelY = Math.min(base, yOf(b[LINE[0]]) - 6) - 6;   // stay clear of the pushes dot
+      const labelY = base - 6;
       capLabels.push('<text x="' + cx + '" y="' + labelY + '" stroke="' + c.surf + '" stroke-width="4" stroke-linejoin="round" paint-order="stroke" font-size="11" fill="' + c.ink + '" text-anchor="middle">' + compact(b.total) + '</text>');
     }
     o.push('<text x="' + cx + '" y="' + (py1 + 18) + '" font-size="11" fill="' + c.ink2 + '" text-anchor="middle">' + (dense || grouped ? b.short : b.full) + '</text>');
   });
-
-  // Pushes line: 2px, dots with a 2px surface ring
-  const pts = buckets.map((b, i) => [px0 + band * i + band / 2, yOf(b[LINE[0]])]);
-  o.push('<polyline points="' + pts.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ') + '" fill="none" stroke="' + c.violet + '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>');
-  for (const [px, py] of pts) o.push('<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="4" fill="' + c.violet + '" stroke="' + c.surf + '" stroke-width="2"/>');
 
   o.push(...capLabels);
   o.push('</svg>');
