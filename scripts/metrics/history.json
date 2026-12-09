@@ -2,6 +2,7 @@
   "years": {
     "2015": {
       "pushes": 95,
+      "commits": 99,
       "prs": 0,
       "issues": 0,
       "reviews": 0,
@@ -9,6 +10,7 @@
     },
     "2016": {
       "pushes": 462,
+      "commits": 432,
       "prs": 0,
       "issues": 5,
       "reviews": 0,
@@ -16,6 +18,7 @@
     },
     "2017": {
       "pushes": 961,
+      "commits": 1056,
       "prs": 83,
       "issues": 28,
       "reviews": 66,
@@ -23,6 +26,7 @@
     },
     "2018": {
       "pushes": 508,
+      "commits": 581,
       "prs": 21,
       "issues": 62,
       "reviews": 0,
@@ -30,6 +34,7 @@
     },
     "2019": {
       "pushes": 46,
+      "commits": 53,
       "prs": 10,
       "issues": 3,
       "reviews": 0,
@@ -37,6 +42,7 @@
     },
     "2020": {
       "pushes": 459,
+      "commits": 516,
       "prs": 23,
       "issues": 25,
       "reviews": 0,
@@ -44,6 +50,7 @@
     },
     "2021": {
       "pushes": 435,
+      "commits": 546,
       "prs": 3,
       "issues": 19,
       "reviews": 0,
@@ -51,6 +58,7 @@
     },
     "2022": {
       "pushes": 294,
+      "commits": 445,
       "prs": 1,
       "issues": 24,
       "reviews": 0,
@@ -58,6 +66,7 @@
     },
     "2023": {
       "pushes": 74,
+      "commits": 84,
       "prs": 0,
       "issues": 1,
       "reviews": 0,
@@ -65,6 +74,7 @@
     },
     "2024": {
       "pushes": 72,
+      "commits": 89,
       "prs": 0,
       "issues": 2,
       "reviews": 0,
@@ -72,6 +82,7 @@
     },
     "2025": {
       "pushes": 20,
+      "commits": 0,
       "prs": 0,
       "issues": 23,
       "reviews": 0,
@@ -79,6 +90,7 @@
     },
     "2026": {
       "pushes": 762,
+      "commits": 0,
       "prs": 5,
       "issues": 23,
       "reviews": 0,
@@ -273,6 +285,7 @@
     "kadrie/STD-IntroCSharpCourseProject-1801681029",
     "tatyana144/no-Name"
   ],
+  "version": 2,
   "source": "GH Archive via https://play.clickhouse.com/?user=play",
-  "updated": "2026-12-09T10:39:43.337Z"
+  "updated": "2026-12-09T10:47:35.341Z"
 }

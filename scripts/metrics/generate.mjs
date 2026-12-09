@@ -25,7 +25,9 @@ const ICONS = {
   "diff": "<path d=\"M8.75 1.75V5H12a.75.75 0 0 1 0 1.5H8.75v3.25a.75.75 0 0 1-1.5 0V6.5H4A.75.75 0 0 1 4 5h3.25V1.75a.75.75 0 0 1 1.5 0ZM4 13h8a.75.75 0 0 1 0 1.5H4A.75.75 0 0 1 4 13Z\"/>",
   "issue": "<path d=\"M8 9.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z\"/><path d=\"M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0ZM1.5 8a6.5 6.5 0 1 0 13 0 6.5 6.5 0 0 0-13 0Z\"/>",
   "review": "<path d=\"M1.75 1h12.5c.966 0 1.75.784 1.75 1.75v8.5A1.75 1.75 0 0 1 14.25 13H8.061l-2.574 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25v-8.5C0 1.784.784 1 1.75 1ZM1.5 2.75v8.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-8.5a.25.25 0 0 0-.25-.25H1.75a.25.25 0 0 0-.25.25Zm5.28 1.72a.75.75 0 0 1 0 1.06L5.31 7l1.47 1.47a.751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018l-2-2a.75.75 0 0 1 0-1.06l2-2a.75.75 0 0 1 1.06 0Zm2.44 0a.75.75 0 0 1 1.06 0l2 2a.75.75 0 0 1 0 1.06l-2 2a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042L10.69 7 9.22 5.53a.75.75 0 0 1 0-1.06Z\"/>",
-  "pulse": "<path d=\"M6 2c.306 0 .582.187.696.471L10 10.731l1.304-3.26A.751.751 0 0 1 12 7h3.25a.75.75 0 0 1 0 1.5h-2.742l-1.812 4.528a.751.751 0 0 1-1.392 0L6 4.77 4.696 8.03A.75.75 0 0 1 4 8.5H.75a.75.75 0 0 1 0-1.5h2.742l1.812-4.529A.751.751 0 0 1 6 2Z\"/>"
+  "pulse": "<path d=\"M6 2c.306 0 .582.187.696.471L10 10.731l1.304-3.26A.751.751 0 0 1 12 7h3.25a.75.75 0 0 1 0 1.5h-2.742l-1.812 4.528a.751.751 0 0 1-1.392 0L6 4.77 4.696 8.03A.75.75 0 0 1 4 8.5H.75a.75.75 0 0 1 0-1.5h2.742l1.812-4.529A.751.751 0 0 1 6 2Z\"/>",
+  "commit": "<path d=\"M11.93 8.5a4.002 4.002 0 0 1-7.86 0H.75a.75.75 0 0 1 0-1.5h3.32a4.002 4.002 0 0 1 7.86 0h3.32a.75.75 0 0 1 0 1.5Zm-1.43-.75a2.5 2.5 0 1 0-5 0 2.5 2.5 0 0 0 5 0Z\"/>",
+  "push": "<path d=\"M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-1.5 0V1.5h-8a1 1 0 0 0-1 1v6.708A2.493 2.493 0 0 1 4.5 9h2.25a.75.75 0 0 1 0 1.5H4.5a1 1 0 0 0 0 2h4.75a.75.75 0 0 1 0 1.5H4.5A2.5 2.5 0 0 1 2 11.5Zm12.23 7.79h-.001l-1.224-1.224v6.184a.75.75 0 0 1-1.5 0V9.066L10.28 10.29a.75.75 0 0 1-1.06-1.061l2.505-2.504a.75.75 0 0 1 1.06 0L15.29 9.23a.751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018Z\"/>"
 };
 
 const THEMES = {
@@ -34,9 +36,12 @@ const THEMES = {
   dark: { surf: '#0d1117', ink: '#efefef', ink2: '#9c9c9c', grid: '#262b33', axis: '#3d444d', border: 'rgba(255,255,255,0.12)',
     up: '#53c556', down: '#eb6263', series: ['#338ced', '#e76624', '#00a888', '#d28e05', '#e24d8b'], other: '#6b6b6b', violet: '#9887ef' },
 };
-const SERIES = [['pushes', 'Pushes'], ['prs', 'Pull requests'], ['issues', 'Issues'], ['reviews', 'Reviews'], ['comments', 'Comments']];
+// Stacked columns. Pushes are drawn as a line on top: one push can hold many commits, so stacking both would count twice.
+const SERIES = [['commits', 'Commits'], ['prs', 'Pull requests'], ['issues', 'Issues'], ['reviews', 'Reviews'], ['comments', 'Comments']];
+const LINE = ['pushes', 'Pushes'];
+const HISTORY_VERSION = 2;
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-const W = 880, H = 430;
+const W = 880, H = 480;
 
 const fmt = n => n.toLocaleString('en-US');
 const compact = n => (n >= 10000 ? Math.round(n / 100) / 10 + 'K' : fmt(n));
@@ -77,12 +82,14 @@ async function loadHistory() {
 
 // Re-reads the last two years from GH Archive (older years never change) and merges them into the cache.
 async function refreshHistory(history, nowYear) {
+  if (history.version !== HISTORY_VERSION) history = { years: {}, repos: [] };   // old cache shape: read everything again
   const known = Object.keys(history.years).map(Number);
   const from = known.length ? Math.min(Math.max(...known), nowYear - 1) : 2008;
   const where = "actor_login = '" + LOGIN + "' AND created_at >= '" + from + "-01-01 00:00:00'";
   const [rows, repos] = await Promise.all([
     clickhouse('SELECT toYear(created_at) AS y, ' +
       "countIf(event_type = 'PushEvent') AS pushes, " +
+      "sumIf(push_distinct_size, event_type = 'PushEvent') AS commits, " +
       "countIf(event_type = 'PullRequestEvent' AND action = 'opened') AS prs, " +
       "countIf(event_type = 'IssuesEvent' AND action = 'opened') AS issues, " +
       "countIf(event_type IN ('PullRequestReviewEvent', 'PullRequestReviewCommentEvent')) AS reviews, " +
@@ -93,9 +100,10 @@ async function refreshHistory(history, nowYear) {
   ]);
   for (let y = from; y <= nowYear; y++) delete history.years[y];
   for (const r of rows) {
-    history.years[r.y] = { pushes: Number(r.pushes), prs: Number(r.prs), issues: Number(r.issues), reviews: Number(r.reviews), comments: Number(r.comments) };
+    history.years[r.y] = { pushes: Number(r.pushes), commits: Number(r.commits), prs: Number(r.prs), issues: Number(r.issues), reviews: Number(r.reviews), comments: Number(r.comments) };
   }
   history.repos = [...new Set([...history.repos, ...repos.map(x => x.r)])].sort();
+  history.version = HISTORY_VERSION;
   history.source = 'GH Archive via ' + CLICKHOUSE;
   history.updated = new Date().toISOString();
   return history;
@@ -119,18 +127,30 @@ async function fetchData(now) {
   for (const r of repos) if (r.primaryLanguage) langCount[r.primaryLanguage.name] = (langCount[r.primaryLanguage.name] || 0) + 1;
 
   const first = Math.min(new Date(user.createdAt).getUTCFullYear(), ...Object.keys(history.years).map(Number));
-  const years = [];
-  for (let y = first; y <= nowYear; y++) {
+  const yearList = [];
+  for (let y = first; y <= nowYear; y++) yearList.push(y);
+
+  // Commits come from two places, and each one misses some:
+  // GH Archive keeps commits from deleted repos, but GitHub stopped sending commit counts in push events in 2025;
+  // the GitHub API knows only repos that still exist. So each year takes the larger of the two.
+  const apiCommits = await gql('{ user(login:"' + LOGIN + '") { ' + yearList.map(y => 'y' + y + ': contributionsCollection(from:"' + y +
+    '-01-01T00:00:00Z", to:"' + y + '-12-31T23:59:59Z") { totalCommitContributions }').join(' ') + ' } }');
+
+  const years = yearList.map(y => {
     const h = history.years[y] || {};
     const row = { year: y };
     for (const [k] of SERIES) row[k] = h[k] || 0;
+    row.commits = Math.max(h.commits || 0, apiCommits['y' + y].totalCommitContributions);
+    row.pushes = h.pushes || 0;
     row.total = SERIES.reduce((s, [k]) => s + row[k], 0);
-    years.push(row);
-  }
+    return row;
+  });
 
   return {
     years,
     total: years.reduce((s, y) => s + y.total, 0),
+    commits: years.reduce((s, y) => s + y.commits, 0),
+    pushes: years.reduce((s, y) => s + y.pushes, 0),
     stars: repos.reduce((s, r) => s + r.stargazerCount, 0),
     starred: user.starredRepositories.totalCount,
     contributedTo: history.repos.length,
@@ -150,7 +170,7 @@ function bucketYears(years) {
   for (let i = 0; i < years.length; i += group) {
     const part = years.slice(i, i + group);
     const b = { total: part.reduce((s, y) => s + y.total, 0) };
-    for (const [k] of SERIES) b[k] = part.reduce((s, y) => s + y[k], 0);
+    for (const k of [...SERIES.map(([key]) => key), LINE[0]]) b[k] = part.reduce((s, y) => s + y[k], 0);
     const a = String(part[0].year), z = String(part[part.length - 1].year);
     b.full = a === z ? a : a + '–' + z.slice(2);
     b.short = a === z ? "'" + a.slice(2) : "'" + a.slice(2) + '–' + z.slice(2);
@@ -191,12 +211,14 @@ function render(d, mode, fontCss, now) {
   // Left: hero number + stat rows
   const icon = (name, x, y, color) => '<g transform="translate(' + x + ',' + y + ')" fill="' + color + '">' + ICONS[name] + '</g>';
   o.push(icon('pulse', 28, 70, c.ink2));
-  o.push('<text x="50" y="82" font-size="12" fill="' + c.ink2 + '">Public activity</text>');
+  o.push('<text x="50" y="82" font-size="12" fill="' + c.ink2 + '">Total contributions</text>');
   o.push('<text x="26" y="128" font-size="46" font-weight="600" fill="' + c.ink + '">' + fmt(d.total) + '</text>');
   const rows = [
+    ['commit', c.series[0], 'Commits', fmt(d.commits)],
+    ['push', c.violet, 'Pushes', fmt(d.pushes)],
     ['star', c.series[3], 'Starred repos', fmt(d.starred)],
     ['star', c.series[3], 'Stars earned', fmt(d.stars)],
-    ['repo', c.violet, 'Repos worked in', fmt(d.contributedTo)],
+    ['repo', c.ink2, 'Repos worked in', fmt(d.contributedTo)],
     ['pr', c.series[1], 'Pull requests', fmt(d.pullRequests)],
     ['diff', c.series[1], 'PR code changes', null],
     ['issue', c.series[2], 'Issues', fmt(d.issues)],
@@ -238,15 +260,18 @@ function render(d, mode, fontCss, now) {
   const px0 = 410, px1 = W - 28, py0 = 132, py1 = H - 48;
   const { buckets, grouped, group } = bucketYears(d.years);
   o.push('<text x="372" y="82" font-size="13" font-weight="600" fill="' + c.ink + '">Activity per ' + (grouped ? group + ' years' : 'year') + '</text>');
-  o.push('<text x="' + (W - 28) + '" y="82" font-size="11" fill="' + c.ink2 + '" text-anchor="end">Public events · GH Archive</text>');
+  o.push('<text x="' + (W - 28) + '" y="82" font-size="11" fill="' + c.ink2 + '" text-anchor="end">GH Archive + GitHub API</text>');
   let kx = 372;
   SERIES.forEach(([, label], i) => {
     o.push('<circle cx="' + (kx + 4) + '" cy="100" r="4" fill="' + colors[i] + '"/><text x="' + (kx + 13) + '" y="104" font-size="12" fill="' + c.ink2 + '">' + label + '</text>');
-    kx += 13 + label.length * 6.3 + 18;
+    kx += 13 + label.length * 6.4 + 14;
   });
+  kx += 6;
+  o.push('<line x1="' + kx + '" x2="' + (kx + 12) + '" y1="100" y2="100" stroke="' + c.violet + '" stroke-width="2" stroke-linecap="round"/>' +
+    '<text x="' + (kx + 17) + '" y="104" font-size="12" fill="' + c.ink2 + '">' + LINE[1] + '</text>');
 
   const dense = buckets.length > 14;
-  const { step, top } = niceScale(Math.max(...buckets.map(b => b.total)));
+  const { step, top } = niceScale(Math.max(...buckets.map(b => Math.max(b.total, b[LINE[0]]))));
   const yOf = v => py1 - (v / top) * (py1 - py0);
   for (let t = 0; t <= top; t += step) {
     o.push('<line x1="' + px0 + '" x2="' + px1 + '" y1="' + yOf(t) + '" y2="' + yOf(t) + '" stroke="' + (t === 0 ? c.axis : c.grid) + '"/>');
@@ -254,6 +279,7 @@ function render(d, mode, fontCss, now) {
   }
   const band = (px1 - px0) / buckets.length;
   const cw = Math.min(24, Math.floor(band * 0.6));
+  const capLabels = [];   // drawn after the pushes line, with a surface halo, so the line never hides a number
   const maxIdx = buckets.reduce((m, b, i) => (b.total > buckets[m].total ? i : m), 0);
   buckets.forEach((b, i) => {
     const cx = px0 + band * i + band / 2, x0 = cx - cw / 2;
@@ -274,11 +300,18 @@ function render(d, mode, fontCss, now) {
       base = yTop;
     });
     if (!dense || i === buckets.length - 1 || i === maxIdx) {
-      o.push('<text x="' + cx + '" y="' + (base - 6) + '" font-size="11" fill="' + c.ink + '" text-anchor="middle">' + compact(b.total) + '</text>');
+      const labelY = Math.min(base, yOf(b[LINE[0]]) - 6) - 6;   // stay clear of the pushes dot
+      capLabels.push('<text x="' + cx + '" y="' + labelY + '" stroke="' + c.surf + '" stroke-width="4" stroke-linejoin="round" paint-order="stroke" font-size="11" fill="' + c.ink + '" text-anchor="middle">' + compact(b.total) + '</text>');
     }
     o.push('<text x="' + cx + '" y="' + (py1 + 18) + '" font-size="11" fill="' + c.ink2 + '" text-anchor="middle">' + (dense || grouped ? b.short : b.full) + '</text>');
   });
 
+  // Pushes line: 2px, dots with a 2px surface ring
+  const pts = buckets.map((b, i) => [px0 + band * i + band / 2, yOf(b[LINE[0]])]);
+  o.push('<polyline points="' + pts.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ') + '" fill="none" stroke="' + c.violet + '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>');
+  for (const [px, py] of pts) o.push('<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="4" fill="' + c.violet + '" stroke="' + c.surf + '" stroke-width="2"/>');
+
+  o.push(...capLabels);
   o.push('</svg>');
   return o.join('\n');
 }
