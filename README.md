@@ -27,12 +27,6 @@
   <br>
   · · · <b>Respect the divercity of the species. We are all unique.</b> · · ·
 </p>
-<p align="center">
-  <a href="https://user-badge.committers.top/bulgaria/BaiGanio"><img src="https://user-badge.committers.top/bulgaria/BaiGanio.svg" alt="committers.top badge"></a>
-</p>
-<p align="center"> 
-   <img src="https://komarev.com/ghpvc/?username=BaiGanio&style=for-the-badge&base=5000&color=blueviolet" alt="Portfolio Site" />
-</p>
 
 <div align="center">
 
@@ -58,15 +52,49 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./images/metrics-dark.svg">
-    <img alt="GitHub activity of BaiGanio: total contributions, stats, top languages and contributions per year" src="./images/metrics-light.svg">
+    <img alt="GitHub activity of BaiGanio: public activity, stats, top languages and activity per year" src="./images/metrics-light.svg">
   </picture>
 </p>
 <!-- Built daily by .github/workflows/metrics.yml (scripts/metrics/generate.mjs) -->
+<p align="center">
+  <a href="https://user-badge.committers.top/bulgaria/BaiGanio"><img src="https://user-badge.committers.top/bulgaria/BaiGanio.svg" alt="committers.top rank"></a>
+  <img src="https://komarev.com/ghpvc/?username=BaiGanio&style=for-the-badge&base=5000&color=blueviolet" alt="Profile views">
+</p>
 
 --- 
 
 <h3 align="center"> 🛠 Tech Stack </h3>
-<p align="center"> <img src="https://skillicons.dev/icons?i=ts,js,angular,cs,dotnet,git,github,docker,azure,vscode" /> </p> 
+<p align="center">
+  <sub><b>LANGUAGES</b></sub><br>
+  <img src="https://skillicons.dev/icons?i=cs,ts,js,python,html,css,sass,bash,powershell" alt="C#, TypeScript, JavaScript, Python, HTML, CSS, Sass, Bash, PowerShell">
+</p>
+<p align="center">
+  <sub><b>FRONTEND</b></sub><br>
+  <img src="https://skillicons.dev/icons?i=angular,react,svelte,vite,bootstrap,materialui" alt="Angular, React, Svelte, Vite, Bootstrap, Material UI">
+</p>
+<p align="center">
+  <sub><b>BACKEND &amp; DATA</b></sub><br>
+  <img src="https://skillicons.dev/icons?i=dotnet,nodejs,graphql,postgresql,firebase" alt=".NET, Node.js, GraphQL, PostgreSQL, Firebase">
+</p>
+<p align="center">
+  <sub><b>CLOUD &amp; DEVOPS</b></sub><br>
+  <img src="https://skillicons.dev/icons?i=azure,docker,kubernetes,githubactions,linux,raspberrypi" alt="Azure, Docker, Kubernetes, GitHub Actions, Linux, Raspberry Pi">
+</p>
+<p align="center">
+  <sub><b>TOOLS</b></sub><br>
+  <img src="https://skillicons.dev/icons?i=git,github,vscode" alt="Git, GitHub, VS Code">
+</p>
+<p align="center">
+  <sub><b>ALSO</b></sub><br>
+  <img src="https://img.shields.io/badge/SQL%20Server-30363d?style=for-the-badge" alt="SQL Server">
+  <img src="https://img.shields.io/badge/Cosmos%20DB-30363d?style=for-the-badge" alt="Cosmos DB">
+  <img src="https://img.shields.io/badge/Bicep-30363d?style=for-the-badge" alt="Bicep">
+  <img src="https://img.shields.io/badge/Keycloak-30363d?style=for-the-badge" alt="Keycloak">
+  <img src="https://img.shields.io/badge/IdentityServer-30363d?style=for-the-badge" alt="IdentityServer">
+  <img src="https://img.shields.io/badge/Ollama-30363d?style=for-the-badge" alt="Ollama">
+  <img src="https://img.shields.io/badge/pgvector-30363d?style=for-the-badge" alt="pgvector">
+  <img src="https://img.shields.io/badge/MCP-30363d?style=for-the-badge" alt="MCP">
+</p>
 <p align="right" style="font-size: 90%; opacity: 0.7;">
   [<a href="#top">Back to top ↑</a>]
 </p>
