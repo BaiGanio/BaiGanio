@@ -287,7 +287,7 @@
   ],
   "version": 3,
   "source": "GH Archive via https://play.clickhouse.com/?user=play",
-  "updated": "2026-12-10T18:20:38.778Z",
+  "updated": "2026-12-11T19:42:13.430Z",
   "rank": {
     "points": [
       {
@@ -297,6 +297,11 @@
       },
       {
         "d": "2026-12-10",
+        "rank": 28,
+        "contribs": 1648
+      },
+      {
+        "d": "2026-12-11",
         "rank": 28,
         "contribs": 1648
       }

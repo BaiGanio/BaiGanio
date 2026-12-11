@@ -20,11 +20,11 @@
 <line x1="524" x2="524" y1="86" y2="118" stroke="#e7e7e7"/>
 <text x="538" y="102" font-size="18" font-weight="600" fill="#c98a00">#28</text>
 <text x="538" y="118" font-size="11" fill="#666666">Best rank</text>
-<text x="852" y="30" font-size="11" fill="#666666" text-anchor="end">Updated 10 Dec 2026</text>
+<text x="852" y="30" font-size="11" fill="#666666" text-anchor="end">Updated 11 Dec 2026</text>
 <text x="664" y="46" font-size="11" font-weight="600" fill="#191919">Rank trend</text>
 <line x1="664" x2="852" y1="104" y2="104" stroke="#c2c2c2"/>
-<polygon points="664,104 664.0,79.0 852.0,79.0 852,104" fill="#6a4ce2" fill-opacity="0.12"/>
-<polyline points="664.0,79.0 852.0,79.0" fill="none" stroke="#6a4ce2" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="664,104 664.0,79.0 758.0,79.0 852.0,79.0 852,104" fill="#6a4ce2" fill-opacity="0.12"/>
+<polyline points="664.0,79.0 758.0,79.0 852.0,79.0" fill="none" stroke="#6a4ce2" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="852.0" cy="79.0" r="4" fill="#6a4ce2" stroke="#ffffff" stroke-width="2"/>
 <text x="664" y="120" font-size="10" fill="#666666">9 Dec 2026</text>
 <text x="852" y="120" font-size="10" fill="#666666" text-anchor="end">best #28 · worst #28</text>
