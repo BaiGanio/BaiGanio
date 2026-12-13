@@ -82,33 +82,30 @@
 ❗Read the README.md file in each repo, otherwise the working project might turn into broken one... ;) 😄
 
 <table bordercolor="#66b2b2">
- <!-- START Free IS4 & BGAPI section -->                                                                              
-  <tr>                                                                         
+  <!-- START Keycloak & BGAPI section -->
+  <tr>
     <td align="center" valign="top">
       <hr />
-      <h2><em>Free IS4</em></h2>   
-   <a href="https://www.codacy.com/gh/BaiGanio/Free-IS4/dashboard?utm_source=github.com&amp;utm_medium=referral&amp;utm_content=BaiGanio/Free-IS4&amp;utm_campaign=Badge_Grade"><img src="https://app.codacy.com/project/badge/Grade/6e3be1117d8e49a0a555790b78cf64af"/></a>  
-     <p> Self hosted Identity Server 4 middleware implementation supporting BaiGanio ecosystem of web clients & APIs. Azure SQL Server for storing data. Should be Blazor Web app, but don't know at what timeline it should happen ;)</p>
-      <a target="_blank" href="https://free-is4.azurewebsites.net/">
-        <img src="./images/free-is4.PNG" width="80%" alt="free-is4" />
+      <h2><em>Keycloak</em></h2>
+      <p>Self hosted Keycloak identity service for the BaiGanio ecosystem of web clients &amp; APIs. One place for login, sessions, users, roles and tokens. Runs on a k3s cluster on a Raspberry Pi 5, deployed via GitOps.</p>
+      <a target="_blank" href="https://auth.baiganio.io/realms/baiganio/account">
+        <img src="./images/keycloak.png" width="100%" alt="keycloak" />
       </a>
       <hr />
-      <p>(Repo): <a target="_blank" href="https://dev.azure.com/teamkepler/_git/Free-IS4"><em>https://dev.azure.com/teamkepler/_git/Free-IS4</em></a></p>
-      <p>(Site): <a target="_blank" href="https://free-is4.azurewebsites.net/"><em>https://free-is4.azurewebsites.net</em></a></p>
+      <p>(Repo): <a target="_blank" href="https://github.com/BaiGanio/keycloak"><em>https://github.com/BaiGanio/keycloak</em></a></p>
+      <p>(Site): <a target="_blank" href="https://auth.baiganio.io/realms/baiganio/account"><em>https://auth.baiganio.io</em></a></p>
     </td>
     <td align="center" valign="top">
       <hr />
-      <h2><em>BGAPI</em></h2>     
-     .NET 6 Web API supporting GraphQL designed to allows BaiGanio, BackOffice & other public clients to fetch & manipulate public data. Hosted and lives in Azure Cloud, manages data via Azure SQL Server, Firebase NoSQL database as well as Cosmos DB.
-      <br/>
-      <br/>
-      <a target="_blank" href="https://bgapi.azurewebsites.net/"><img src="./images/bgapi.PNG" width="100%" alt="bgapi" /></a>   
-    <hr />
-    <p>(Repo): <a target="_blank" href="https://dev.azure.com/teamkepler/_git/BGAPI"><em>https://dev.azure.com/teamkepler/_git/BGAPI</em></a></p> 
-    <p>(Site): <a target="_blank" href="https://bgapi.azurewebsites.net/"><em>https://bgapi.azurewebsites.net</em></a></p>   
+      <h2><em>BGAPI</em></h2>
+      <p>A living .NET API playground supporting REST &amp; GraphQL. Allows BaiGanio, BackOffice &amp; other public clients to fetch &amp; manipulate public data. Runs on k3s, manages data via PostgreSQL &amp; SQL Server.</p>
+      <a target="_blank" href="https://api.baiganio.io/"><img src="./images/bgapi.png" width="100%" alt="bgapi" /></a>
+      <hr />
+      <p>(Repo): <a target="_blank" href="https://dev.azure.com/teamkepler/_git/BGAPI"><em>https://dev.azure.com/teamkepler/_git/BGAPI</em></a></p>
+      <p>(Site): <a target="_blank" href="https://api.baiganio.io/"><em>https://api.baiganio.io</em></a></p>
     </td>
   </tr>
-  <!-- END Free IS4 & BGAPI section -->  
+  <!-- END Keycloak & BGAPI section -->
     <!-- START BaiGanio & Looney Tooney --> 
    <tr>                                                                         
     <td align="center" valign="top">
