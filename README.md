@@ -88,12 +88,12 @@
       <hr />
       <h2><em>Keycloak</em></h2>
       <p>Self hosted Keycloak identity service for the BaiGanio ecosystem of web clients &amp; APIs. One place for login, sessions, users, roles and tokens. Runs on a k3s cluster on a Raspberry Pi 5, deployed via GitOps.</p>
-      <a target="_blank" href="https://auth.baiganio.io/realms/baiganio/account">
+      <a target="_blank" href="https://auth.baiganio.io/">
         <img src="./images/keycloak.png" width="100%" alt="keycloak" />
       </a>
       <hr />
       <p>(Repo): <a target="_blank" href="https://github.com/BaiGanio/keycloak"><em>https://github.com/BaiGanio/keycloak</em></a></p>
-      <p>(Site): <a target="_blank" href="https://auth.baiganio.io/realms/baiganio/account"><em>https://auth.baiganio.io</em></a></p>
+      <p>(Site): <a target="_blank" href="https://auth.baiganio.io/"><em>https://auth.baiganio.io</em></a></p>
     </td>
     <td align="center" valign="top">
       <hr />
