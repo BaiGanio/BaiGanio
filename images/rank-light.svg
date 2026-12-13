@@ -9,22 +9,22 @@
 <text x="84" y="91" font-size="30" font-weight="600" fill="#ffffff" text-anchor="middle"><tspan font-size="18" fill-opacity="0.85">#</tspan>28</text>
 <text x="154" y="46" font-size="18" font-weight="600" fill="#191919">Most active GitHub users in Bulgaria</text>
 <text x="154" y="66" font-size="12" fill="#666666">committers.top · public commits in the past 12 months</text>
-<text x="154" y="102" font-size="18" font-weight="600" fill="#191919">1,648</text>
+<text x="154" y="102" font-size="18" font-weight="600" fill="#191919">1,760</text>
 <text x="154" y="118" font-size="11" fill="#666666">Commits, last 12 mo</text>
 <line x1="268" x2="268" y1="86" y2="118" stroke="#e7e7e7"/>
 <text x="282" y="102" font-size="18" font-weight="600" fill="#006c10">Top 0.1%</text>
-<text x="282" y="118" font-size="11" fill="#666666">of 27,358 users</text>
+<text x="282" y="118" font-size="11" fill="#666666">of 27,391 users</text>
 <line x1="396" x2="396" y1="86" y2="118" stroke="#e7e7e7"/>
-<text x="410" y="102" font-size="18" font-weight="600" fill="#f47230">+33</text>
+<text x="410" y="102" font-size="18" font-weight="600" fill="#f47230">+62</text>
 <text x="410" y="118" font-size="11" fill="#666666">to reach #27</text>
 <line x1="524" x2="524" y1="86" y2="118" stroke="#e7e7e7"/>
 <text x="538" y="102" font-size="18" font-weight="600" fill="#c98a00">#28</text>
 <text x="538" y="118" font-size="11" fill="#666666">Best rank</text>
-<text x="852" y="30" font-size="11" fill="#666666" text-anchor="end">Updated 12 Dec 2026</text>
+<text x="852" y="30" font-size="11" fill="#666666" text-anchor="end">Updated 13 Dec 2026</text>
 <text x="664" y="46" font-size="11" font-weight="600" fill="#191919">Rank trend</text>
 <line x1="664" x2="852" y1="104" y2="104" stroke="#c2c2c2"/>
-<polygon points="664,104 664.0,79.0 726.7,79.0 789.3,79.0 852.0,79.0 852,104" fill="#6a4ce2" fill-opacity="0.12"/>
-<polyline points="664.0,79.0 726.7,79.0 789.3,79.0 852.0,79.0" fill="none" stroke="#6a4ce2" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="664,104 664.0,79.0 711.0,79.0 758.0,79.0 805.0,79.0 852.0,79.0 852,104" fill="#6a4ce2" fill-opacity="0.12"/>
+<polyline points="664.0,79.0 711.0,79.0 758.0,79.0 805.0,79.0 852.0,79.0" fill="none" stroke="#6a4ce2" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="852.0" cy="79.0" r="4" fill="#6a4ce2" stroke="#ffffff" stroke-width="2"/>
 <text x="664" y="120" font-size="10" fill="#666666">9 Dec 2026</text>
 <text x="852" y="120" font-size="10" fill="#666666" text-anchor="end">best #28 · worst #28</text>
