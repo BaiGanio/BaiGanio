@@ -174,8 +174,8 @@
     <td align="center" valign="top">
       <hr />
       <h3>Cosmic Origins</h3>
-        <p>Exoplanets and moons, nebulas, galaxies - just name it.
-          SPA built on top of pure HTML, CSS and JavaScript. Fancy look thanks to Bootstrap. Hosted on GitHub pages. Uses Firebase as BaaS & specifically Firestore as database.</p>
+        <p>Galaxies, nebulae, stars, exoplanets and moons, with real NASA photos and no AI-made images.<br/><br/>
+          Single-page app in vanilla JavaScript with Bootstrap and three.js. Search, filter by category and keep favorites, no account needed. Data comes from BGAPI. Tested with Playwright and hosted on GitHub Pages.</p>
       <br/>
       <br/>
       <a href="https://baiganio.github.io/cosmic-origins/">
@@ -183,7 +183,7 @@
       </a>
       <hr />
       <p>(Repo): <a target="_blank" href="https://github.com/BaiGanio/cosmic-origins"><em>https://github.com/BaiGanio/cosmic-origins</em></a> </p>
-      <p>(Site): <a target="_blank" href="https://baiganio.github.io/cosmic-origins"><em>https://baiganio.github.io/cosmic-origins<em></a></p>
+      <p>(Site): <a target="_blank" href="https://baiganio.github.io/cosmic-origins"><em>https://baiganio.github.io/cosmic-origins</em></a></p>
     </td>
     <!-- Aperio --> 
     <td align="center" valign="top">
@@ -193,15 +193,15 @@
      <a href="https://codecov.io/gh/BaiGanio/aperio" > 
  <img src="https://codecov.io/gh/BaiGanio/aperio/graph/badge.svg?token=WUIXIYJBR2"/> 
  </a>
-        <p>Personal memory layer for AI agents. <br/><br/>// TODO: explain more...<br></p>
+        <p><b>Every memory. Any agent. Total recall.</b><br/><br/>
+          Self-hosted memory layer with an agent runtime built in. Run any model, local or cloud, and share the same memory with Claude Code, Codex and other MCP tools. Built on SQLite or Postgres. Runs 100% local by default.</p>
       <br/>
-      <br/>
-      <a href="https://baiganio.github.io/aperio/">
+      <a href="https://www.aperio.live/">
         <img src="./images/aperio.png" width="100%" alt="Aperio"/>
       </a>
       <hr />
-      <p>(Repo): <a target="_blank" href="https://github.com/BaiGanio/cosmic-origins"><em>https://github.com/BaiGanio/aperio</em></a> </p>
-      <p>(Site): <a target="_blank" href="https://baiganio.github.io/cosmic-origins"><em>https://baiganio.github.io/aperio<em></a></p>
+      <p>(Repo): <a target="_blank" href="https://github.com/BaiGanio/aperio"><em>https://github.com/BaiGanio/aperio</em></a> </p>
+      <p>(Site): <a target="_blank" href="https://www.aperio.live/"><em>https://www.aperio.live</em></a></p>
     </td>
   </tr>  
   <!-- END COSMIC ORIGINS and Aperio section -->
