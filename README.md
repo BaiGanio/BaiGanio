@@ -25,7 +25,7 @@
   <sub><b><i>(BBC News) <a href="https://www.bbc.com/news/in-pictures-35639575">In pictures: Sony World Photography Awards shortlist</a> &rarr; Andrey Narchuk's photograph of an inquisitive baby fur seal in the Bering Sea.</i></b></sub>
   <br>
   <br>
-  · · · <b>Respect the divercity of the species. We are all unique.</b> · · ·
+  · · · <b>Respect the diversity of the species. We are all unique.</b> · · ·
 </p>
 
 <div align="center">
@@ -33,7 +33,7 @@
    "The drop is not part of the ocean - the ocean is in the drop."<br><strong>Vedic Philosophy</strong><br>
   · · ·<br>
   
-  "I've seen a people who can solve a complex problems, and I admire them. But, I'm not one of them.<br>When I have to solve a complex problem, I make it simple first."<br>
+  "I've seen people who can solve complex problems, and I admire them. But, I'm not one of them.<br>When I have to solve a complex problem, I make it simple first."<br>
   <strong>Unknown</strong><br>
   · · ·<br>
   
@@ -82,6 +82,43 @@
 ❗Read the README.md file in each repo, otherwise the working project might turn into broken one... ;) 😄
 
 <table bordercolor="#66b2b2">
+  <!-- START Aperio and COSMIC ORIGINS section -->
+  <tr>
+    <!-- Aperio -->
+    <td align="center" valign="top">
+      <hr />
+      <h3>Aperio</h3>
+        <a href="https://app.codacy.com/gh/BaiGanio/aperio/dashboard?utm_source=gh&utm_medium=referral&utm_content=&utm_campaign=Badge_grade"><img src="https://app.codacy.com/project/badge/Grade/989578993b87414db9ff64a2b3c22989"/></a>
+     <a href="https://codecov.io/gh/BaiGanio/aperio" > 
+ <img src="https://codecov.io/gh/BaiGanio/aperio/graph/badge.svg?token=WUIXIYJBR2"/> 
+ </a>
+        <p><b>Every memory. Any agent. Total recall.</b><br/><br/>
+          Self-hosted memory layer with an agent runtime built in. Run any model, local or cloud, and share the same memory with Claude Code, Codex and other MCP tools. Built on SQLite or Postgres. Runs 100% local by default.</p>
+      <br/>
+      <a href="https://www.aperio.live/">
+        <img src="./images/aperio.png" width="100%" alt="Aperio"/>
+      </a>
+      <hr />
+      <p>(Repo): <a target="_blank" href="https://github.com/BaiGanio/aperio"><em>https://github.com/BaiGanio/aperio</em></a> </p>
+      <p>(Site): <a target="_blank" href="https://www.aperio.live/"><em>https://www.aperio.live</em></a></p>
+    </td>
+    <!-- Cosmic Origins -->
+    <td align="center" valign="top">
+      <hr />
+      <h3>Cosmic Origins</h3>
+        <p>Galaxies, nebulae, stars, exoplanets and moons, with real NASA photos and no AI-made images.<br/><br/>
+          Single-page app in vanilla JavaScript with Bootstrap and three.js. Search, filter by category and keep favorites, no account needed. Data comes from BGAPI. Tested with Playwright and hosted on GitHub Pages.</p>
+      <br/>
+      <br/>
+      <a href="https://baiganio.github.io/cosmic-origins/">
+        <img src="./images/cosmic-origins-dark.png" width="100%" alt="cosmic-origins"/>
+      </a>
+      <hr />
+      <p>(Repo): <a target="_blank" href="https://github.com/BaiGanio/cosmic-origins"><em>https://github.com/BaiGanio/cosmic-origins</em></a> </p>
+      <p>(Site): <a target="_blank" href="https://baiganio.github.io/cosmic-origins"><em>https://baiganio.github.io/cosmic-origins</em></a></p>
+    </td>
+  </tr>
+  <!-- END Aperio and COSMIC ORIGINS section -->
   <!-- START Keycloak & BGAPI section -->
   <tr>
     <td align="center" valign="top">
@@ -111,20 +148,20 @@
     <td align="center" valign="top">
       <hr />
       <h2><em>baiganio.github.io</em></h2>
-         <a href="https://www.codacy.com/gh/BaiGanio/baiganio.github.io/dashboard?utm_source=github.com&amp;utm_medium=referral&amp;utm_content=BaiGanio/baiganio.github.io&amp;utm_campaign=Badge_Grade"><img src="https://app.codacy.com/project/badge/Grade/43992e753d15400c98b7dd86327d9ecb"/></a>
-     <a href="https://www.codacy.com/gh/BaiGanio/baiganio.github.io/dashboard?utm_source=github.com&amp;utm_medium=referral&amp;utm_content=BaiGanio/baiganio.github.io&amp;utm_campaign=Badge_Coverage"><img src="https://app.codacy.com/project/badge/Coverage/43992e753d15400c98b7dd86327d9ecb"/></a>
+         <a href="https://app.codacy.com/gh/BaiGanio/baiganio.github.io/dashboard?utm_source=github.com&amp;utm_medium=referral&amp;utm_content=BaiGanio/baiganio.github.io&amp;utm_campaign=Badge_Grade"><img src="https://app.codacy.com/project/badge/Grade/43992e753d15400c98b7dd86327d9ecb"/></a>
+     <a href="https://app.codacy.com/gh/BaiGanio/baiganio.github.io/dashboard?utm_source=github.com&amp;utm_medium=referral&amp;utm_content=BaiGanio/baiganio.github.io&amp;utm_campaign=Badge_Coverage"><img src="https://app.codacy.com/project/badge/Coverage/43992e753d15400c98b7dd86327d9ecb"/></a>
        <p>Angular App backed with Identity Server 4, .NET Web API, SQL Server, Google Firebase & much more.</p>   
       <a target="_blank" href="https://baiganio.github.io/">
         <img src="./images/baiganio-landing-page.png" width="100%" alt="BaiGanio" />
       </a>
       <hr />
       <p>(Repo): <a target="_blank" href="https://github.com/BaiGanio/baiganio.github.io"><em>https://github.com/BaiGanio/baiganio.github.io</em></a></p>
-      <p>(Site): <a target="_blank" href="https:/baiganio.github.io/"><em>https:/baiganio.github.io</em></a></p>
+      <p>(Site): <a target="_blank" href="https://baiganio.github.io/"><em>https://baiganio.github.io</em></a></p>
     </td>
     <td align="center" valign="top">
       <hr />
          <h2><em>Looney Tooney</em></h2>  
-      <a href="https://www.codacy.com/gh/Team-Kepler/looney-tooney/dashboard?utm_source=github.com&amp;utm_medium=referral&amp;utm_content=Team-Kepler/looney-tooney&amp;utm_campaign=Badge_Grade"><img src="https://app.codacy.com/project/badge/Grade/9ad3b883ce9f469e9513879d79795662"/></a>   
+      <a href="https://app.codacy.com/gh/Team-Kepler/looney-tooney/dashboard?utm_source=github.com&amp;utm_medium=referral&amp;utm_content=Team-Kepler/looney-tooney&amp;utm_campaign=Badge_Grade"><img src="https://app.codacy.com/project/badge/Grade/9ad3b883ce9f469e9513879d79795662"/></a>   
         <p>GitHub Pages hosted, pure JavaScript game as a team project back in the days...</p>
       <a target="_blank" href="https://team-kepler.github.io/looney-tooney/CanvasGame.html">
         <img src="./images/looney-tooney.gif" width="100%" alt="looney-tooney"/>
@@ -140,7 +177,7 @@
     <td align="center" valign="top">
       <hr />
       <h3>Scrooge Rental</h3>
-      <a href="https://www.codacy.com/gh/BaiGanio/Scrooge-Rental/dashboard?utm_source=github.com&amp;utm_medium=referral&amp;utm_content=BaiGanio/Scrooge-Rental&amp;utm_campaign=Badge_Grade"><img src="https://app.codacy.com/project/badge/Grade/18935d55f1764bf595a96ccaadb93aeb"/></a>
+      <a href="https://app.codacy.com/gh/BaiGanio/Scrooge-Rental/dashboard?utm_source=github.com&amp;utm_medium=referral&amp;utm_content=BaiGanio/Scrooge-Rental&amp;utm_campaign=Badge_Grade"><img src="https://app.codacy.com/project/badge/Grade/18935d55f1764bf595a96ccaadb93aeb"/></a>
         <p>Demo example on how rent-a-car site might look like.
         Built using React.js, GitHub pages, Material UI, GraphQL... & some other data for alignment
         </p>
@@ -156,7 +193,6 @@
      <td valign="top">
       <hr />
       <h3>Scrooge Rental API</h3>
-      <a href="https://www.codacy.com/gh/BaiGanio/scrooge-rental-api/dashboard?utm_source=github.com&amp;utm_medium=referral&amp;utm_content=BaiGanio/scrooge-rental-api&amp;utm_campaign=Badge_Grade"><img src="https://app.codacy.com/project/badge/Grade/aa24e0312b994735a5335f96c2a461e9"/></a>
     <p>Azure Cloud hosted, .NET 6 API supporting GraphQL & using free SQL Server from AppHarbor. Demo example of using Azure Service Bus & Azure Function to sparkle the picture.</p>
       <br/>
        <br/>
@@ -165,46 +201,9 @@
       </a>
       <hr />
       <p>(Repo): <a target="_blank" href="https://github.com/BaiGanio/scrooge-rental-api"><em>https://github.com/BaiGanio/scrooge-rental-api</em></a></p>
-      <p>(Site):  <a target="_blank" href="https://scrooge-rental-api.azurewebsites.net/graphql/"><em>https://scrooge-rental-api.azurewebsites.net/graphql</em></a></p>
     </td>   
   </tr>  
   <!-- END Scrooge Rental web and API project secrtion -->
-   <!-- START COSMIC ORIGINS and Aperio section -->
-  <tr>
-    <td align="center" valign="top">
-      <hr />
-      <h3>Cosmic Origins</h3>
-        <p>Galaxies, nebulae, stars, exoplanets and moons, with real NASA photos and no AI-made images.<br/><br/>
-          Single-page app in vanilla JavaScript with Bootstrap and three.js. Search, filter by category and keep favorites, no account needed. Data comes from BGAPI. Tested with Playwright and hosted on GitHub Pages.</p>
-      <br/>
-      <br/>
-      <a href="https://baiganio.github.io/cosmic-origins/">
-        <img src="./images/cosmic-origins-dark.png" width="100%" alt="cosmic-origins"/>
-      </a>
-      <hr />
-      <p>(Repo): <a target="_blank" href="https://github.com/BaiGanio/cosmic-origins"><em>https://github.com/BaiGanio/cosmic-origins</em></a> </p>
-      <p>(Site): <a target="_blank" href="https://baiganio.github.io/cosmic-origins"><em>https://baiganio.github.io/cosmic-origins</em></a></p>
-    </td>
-    <!-- Aperio --> 
-    <td align="center" valign="top">
-      <hr />
-      <h3>Aperio</h3>
-        <a href="https://app.codacy.com/gh/BaiGanio/aperio/dashboard?utm_source=gh&utm_medium=referral&utm_content=&utm_campaign=Badge_grade"><img src="https://app.codacy.com/project/badge/Grade/989578993b87414db9ff64a2b3c22989"/></a>
-     <a href="https://codecov.io/gh/BaiGanio/aperio" > 
- <img src="https://codecov.io/gh/BaiGanio/aperio/graph/badge.svg?token=WUIXIYJBR2"/> 
- </a>
-        <p><b>Every memory. Any agent. Total recall.</b><br/><br/>
-          Self-hosted memory layer with an agent runtime built in. Run any model, local or cloud, and share the same memory with Claude Code, Codex and other MCP tools. Built on SQLite or Postgres. Runs 100% local by default.</p>
-      <br/>
-      <a href="https://www.aperio.live/">
-        <img src="./images/aperio.png" width="100%" alt="Aperio"/>
-      </a>
-      <hr />
-      <p>(Repo): <a target="_blank" href="https://github.com/BaiGanio/aperio"><em>https://github.com/BaiGanio/aperio</em></a> </p>
-      <p>(Site): <a target="_blank" href="https://www.aperio.live/"><em>https://www.aperio.live</em></a></p>
-    </td>
-  </tr>  
-  <!-- END COSMIC ORIGINS and Aperio section -->
   <!-- START Unkindled and Working on it section -->
   <tr>
     <!-- Unkindled --> 
@@ -333,7 +332,7 @@
 👯 **Collaboration:** open to projects involving conceptual design, algorithmic mastery, with humans who enjoy structure, philosophy, and a little bit of mischief.  
 🤔 **Need help with:** anything that requires 17 hands or a second brain.  
 💬 **Ask me about:** systems thinking, conceptual design, algorithms, software architectures, or why simplicity is the ultimate flex.  
-📫 **Contact:** …  
+📫 **Contact:** [LinkedIn](https://www.linkedin.com/in/lyuben-kikov-617a90101/)  
 😄 **Pronouns:** he/him  
 ⚡ **Fun fact:** I treat writing, coding, and design as one craft — different languages for the same structure. And the ideas like Lego — break them apart, rebuild them, and pretend it was intentional all along.
 
