@@ -60,7 +60,7 @@
   <a href="https://committers.top/bulgaria#BaiGanio">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="./images/rank-dark.svg">
-      <img alt="committers.top: rank of BaiGanio among the most active GitHub users in Bulgaria, with a daily trend" src="./images/rank-light.svg">
+      <img alt="committers.top: ranks of BaiGanio in Bulgaria by public commits and by public contributions, with daily trends" src="./images/rank-light.svg">
     </picture>
   </a>
 </p>

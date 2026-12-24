@@ -287,7 +287,7 @@
   ],
   "version": 3,
   "source": "GH Archive via https://play.clickhouse.com/?user=play",
-  "updated": "2026-12-24T10:27:51.061Z",
+  "updated": "2026-12-24T17:17:34.326Z",
   "rank": {
     "points": [
       {
@@ -374,6 +374,25 @@
     "next": {
       "rank": 29,
       "contribs": 1902
+    },
+    "best": 28
+  },
+  "rankPublic": {
+    "points": [
+      {
+        "d": "2026-12-24",
+        "rank": 28,
+        "contribs": 2552
+      }
+    ],
+    "country": "Bulgaria",
+    "url": "https://committers.top/bulgaria_public",
+    "listed": 256,
+    "users": 27423,
+    "generated": "2026-12-21",
+    "next": {
+      "rank": 27,
+      "contribs": 2581
     },
     "best": 28
   }
