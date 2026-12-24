@@ -193,7 +193,7 @@
      <td valign="top">
       <hr />
       <h3>Scrooge Rental API</h3>
-    <p>Azure Cloud hosted, .NET 6 API supporting GraphQL & using free SQL Server from AppHarbor. Demo example of using Azure Service Bus & Azure Function to sparkle the picture.</p>
+    <p>.NET 6 API supporting GraphQL. It ran on Azure Cloud with a free SQL Server from AppHarbor; the live site is now offline. Demo example of using Azure Service Bus & Azure Function to sparkle the picture.</p>
       <br/>
        <br/>
       <a href="https://raw.githubusercontent.com/BaiGanio/scrooge-rental-api/master/Docs/scrooge_rental_microservices.png">
@@ -264,7 +264,7 @@
         <small>Release Date: <strong>2027</strong></small>
         <br><br>
         <!-- Progress Bar --> 
-        <div style=" width:100%; background:#eee; border-radius:6px; height:12px; overflow:hidden; "> <div style=" width:20%; background:#4caf50; height:100%; "></div> </div>
+        <img src="./images/progress-40.svg" width="320" alt="40% written"><br>
         <small style="opacity:0.8;">40% written</small>
       </div>
        <!-- Download Button 
@@ -280,9 +280,7 @@
         <span style=" display:inline-block; background:#ffd54f; padding:2px 8px; border-radius:6px; font-size:12px; margin-top:6px; "> В процес </span> <br><br> 
         <small>Дата на издаване: <strong>2027</strong></small> <br><br> 
         <!-- Progress Bar --> 
-        <div style=" width:100%; background:#eee; border-radius:6px; height:12px; overflow:hidden; "> 
-          <div style=" width:20%; background:#4caf50; height:100%; "></div> 
-        </div> 
+        <img src="./images/progress-20.svg" width="320" alt="20% написана"><br>
         <small style="opacity:0.8;">20% написана</small> 
       </div> 
       <!-- Download Button
