@@ -332,7 +332,7 @@
 👯 **Collaboration:** open to projects involving conceptual design, algorithmic mastery, with humans who enjoy structure, philosophy, and a little bit of mischief.  
 🤔 **Need help with:** anything that requires 17 hands or a second brain.  
 💬 **Ask me about:** systems thinking, conceptual design, algorithms, software architectures, or why simplicity is the ultimate flex.  
-📫 **Contact:** [LinkedIn](https://www.linkedin.com/in/lyuben-kikov-617a90101/)  
+📫 **Contact:** [hello@baiganio.io](mailto:hello@baiganio.io)  
 😄 **Pronouns:** he/him  
 ⚡ **Fun fact:** I treat writing, coding, and design as one craft — different languages for the same structure. And the ideas like Lego — break them apart, rebuild them, and pretend it was intentional all along.
 
