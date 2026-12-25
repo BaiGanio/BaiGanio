@@ -23,8 +23,8 @@
 <text x="538" y="118" font-size="11" fill="#9c9c9c">Best rank</text>
 <text x="664" y="46" font-size="11" font-weight="600" fill="#efefef">Rank trend</text>
 <line x1="664" x2="852" y1="104" y2="104" stroke="#3d444d"/>
-<polygon points="664,104 664.0,58.0 676.5,58.0 689.1,58.0 701.6,58.0 714.1,58.0 726.7,58.0 739.2,58.0 751.7,58.0 764.3,100.0 789.3,100.0 801.9,100.0 814.4,100.0 826.9,100.0 839.5,100.0 852.0,100.0 852,104" fill="#9887ef" fill-opacity="0.12"/>
-<polyline points="664.0,58.0 676.5,58.0 689.1,58.0 701.6,58.0 714.1,58.0 726.7,58.0 739.2,58.0 751.7,58.0 764.3,100.0 789.3,100.0 801.9,100.0 814.4,100.0 826.9,100.0 839.5,100.0 852.0,100.0" fill="none" stroke="#9887ef" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="664,104 664.0,58.0 675.8,58.0 687.5,58.0 699.3,58.0 711.0,58.0 722.8,58.0 734.5,58.0 746.3,58.0 758.0,100.0 781.5,100.0 793.3,100.0 805.0,100.0 816.8,100.0 828.5,100.0 840.3,100.0 852.0,100.0 852,104" fill="#9887ef" fill-opacity="0.12"/>
+<polyline points="664.0,58.0 675.8,58.0 687.5,58.0 699.3,58.0 711.0,58.0 722.8,58.0 734.5,58.0 746.3,58.0 758.0,100.0 781.5,100.0 793.3,100.0 805.0,100.0 816.8,100.0 828.5,100.0 840.3,100.0 852.0,100.0" fill="none" stroke="#9887ef" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="852.0" cy="100.0" r="4" fill="#9887ef" stroke="#0d1117" stroke-width="2"/>
 <text x="664" y="120" font-size="10" fill="#9c9c9c">9 Dec 2026</text>
 <text x="852" y="120" font-size="10" fill="#9c9c9c" text-anchor="end">best #28 · worst #30</text>
@@ -51,8 +51,11 @@
 <text x="538" y="118" font-size="11" fill="#9c9c9c">Best rank</text>
 <text x="664" y="46" font-size="11" font-weight="600" fill="#efefef">Rank trend</text>
 <line x1="664" x2="852" y1="104" y2="104" stroke="#3d444d"/>
-<text x="758" y="82" font-size="11" fill="#9c9c9c" text-anchor="middle">A new point is added every day</text>
-<text x="664" y="120" font-size="10" fill="#9c9c9c">Tracking since 24 Dec 2026</text>
+<polygon points="664,104 664.0,79.0 852.0,79.0 852,104" fill="#9887ef" fill-opacity="0.12"/>
+<polyline points="664.0,79.0 852.0,79.0" fill="none" stroke="#9887ef" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="852.0" cy="79.0" r="4" fill="#9887ef" stroke="#0d1117" stroke-width="2"/>
+<text x="664" y="120" font-size="10" fill="#9c9c9c">24 Dec 2026</text>
+<text x="852" y="120" font-size="10" fill="#9c9c9c" text-anchor="end">best #28 · worst #28</text>
 </g>
-<text x="852" y="30" font-size="11" fill="#9c9c9c" text-anchor="end">Updated 24 Dec 2026</text>
+<text x="852" y="30" font-size="11" fill="#9c9c9c" text-anchor="end">Updated 25 Dec 2026</text>
 </svg>
