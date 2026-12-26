@@ -287,7 +287,7 @@
   ],
   "version": 3,
   "source": "GH Archive via https://play.clickhouse.com/?user=play",
-  "updated": "2026-12-25T10:39:50.087Z",
+  "updated": "2026-12-26T10:06:34.670Z",
   "rank": {
     "points": [
       {
@@ -369,16 +369,21 @@
         "d": "2026-12-25",
         "rank": 30,
         "contribs": 1890
+      },
+      {
+        "d": "2026-12-26",
+        "rank": 29,
+        "contribs": 1963
       }
     ],
     "country": "Bulgaria",
     "url": "https://committers.top/bulgaria",
     "listed": 256,
-    "users": 27423,
-    "generated": "2026-12-21",
+    "users": 27478,
+    "generated": "2026-12-26",
     "next": {
-      "rank": 29,
-      "contribs": 1902
+      "rank": 28,
+      "contribs": 1977
     },
     "best": 28
   },
@@ -393,16 +398,21 @@
         "d": "2026-12-25",
         "rank": 28,
         "contribs": 2552
+      },
+      {
+        "d": "2026-12-26",
+        "rank": 29,
+        "contribs": 2631
       }
     ],
     "country": "Bulgaria",
     "url": "https://committers.top/bulgaria_public",
     "listed": 256,
-    "users": 27423,
-    "generated": "2026-12-21",
+    "users": 27478,
+    "generated": "2026-12-26",
     "next": {
-      "rank": 27,
-      "contribs": 2581
+      "rank": 28,
+      "contribs": 2634
     },
     "best": 28
   }
