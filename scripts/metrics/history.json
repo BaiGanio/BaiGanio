@@ -287,7 +287,7 @@
   ],
   "version": 3,
   "source": "GH Archive via https://play.clickhouse.com/?user=play",
-  "updated": "2026-12-26T10:06:34.670Z",
+  "updated": "2026-12-27T10:22:31.128Z",
   "rank": {
     "points": [
       {
@@ -374,6 +374,11 @@
         "d": "2026-12-26",
         "rank": 29,
         "contribs": 1963
+      },
+      {
+        "d": "2026-12-27",
+        "rank": 29,
+        "contribs": 1963
       }
     ],
     "country": "Bulgaria",
@@ -401,6 +406,11 @@
       },
       {
         "d": "2026-12-26",
+        "rank": 29,
+        "contribs": 2631
+      },
+      {
+        "d": "2026-12-27",
         "rank": 29,
         "contribs": 2631
       }
