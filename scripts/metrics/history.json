@@ -89,12 +89,12 @@
       "comments": 0
     },
     "2026": {
-      "pushes": 920,
+      "pushes": 925,
       "commits": 0,
       "prs": 20,
-      "issues": 261,
+      "issues": 262,
       "reviews": 0,
-      "comments": 152
+      "comments": 160
     }
   },
   "repos": [
@@ -292,7 +292,7 @@
   ],
   "version": 3,
   "source": "GH Archive via https://play.clickhouse.com/?user=play",
-  "updated": "2026-12-30T10:50:04.202Z",
+  "updated": "2026-12-31T11:02:06.092Z",
   "rank": {
     "points": [
       {
@@ -399,18 +399,23 @@
         "d": "2026-12-30",
         "rank": 29,
         "contribs": 1963
+      },
+      {
+        "d": "2026-12-31",
+        "rank": 23,
+        "contribs": 2067
       }
     ],
     "country": "Bulgaria",
     "url": "https://committers.top/bulgaria",
     "listed": 256,
-    "users": 27478,
-    "generated": "2026-12-26",
+    "users": 27498,
+    "generated": "2026-12-31",
     "next": {
-      "rank": 28,
-      "contribs": 1977
+      "rank": 22,
+      "contribs": 2068
     },
-    "best": 28
+    "best": 23
   },
   "rankPublic": {
     "points": [
@@ -448,17 +453,22 @@
         "d": "2026-12-30",
         "rank": 29,
         "contribs": 2631
+      },
+      {
+        "d": "2026-12-31",
+        "rank": 24,
+        "contribs": 2750
       }
     ],
     "country": "Bulgaria",
     "url": "https://committers.top/bulgaria_public",
     "listed": 256,
-    "users": 27478,
-    "generated": "2026-12-26",
+    "users": 27498,
+    "generated": "2026-12-31",
     "next": {
-      "rank": 28,
-      "contribs": 2634
+      "rank": 23,
+      "contribs": 2784
     },
-    "best": 28
+    "best": 24
   }
 }
