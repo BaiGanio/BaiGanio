@@ -89,12 +89,20 @@
       "comments": 0
     },
     "2026": {
-      "pushes": 935,
+      "pushes": 939,
       "commits": 0,
       "prs": 20,
       "issues": 262,
       "reviews": 0,
       "comments": 160
+    },
+    "2027": {
+      "pushes": 1,
+      "commits": 0,
+      "prs": 0,
+      "issues": 7,
+      "reviews": 0,
+      "comments": 11
     }
   },
   "repos": [
@@ -292,7 +300,7 @@
   ],
   "version": 3,
   "source": "GH Archive via https://play.clickhouse.com/?user=play",
-  "updated": "2027-01-01T11:11:34.111Z",
+  "updated": "2027-01-02T10:28:13.144Z",
   "rank": {
     "points": [
       {
@@ -409,6 +417,11 @@
         "d": "2027-01-01",
         "rank": 23,
         "contribs": 2067
+      },
+      {
+        "d": "2027-01-02",
+        "rank": 23,
+        "contribs": 2067
       }
     ],
     "country": "Bulgaria",
@@ -466,6 +479,11 @@
       },
       {
         "d": "2027-01-01",
+        "rank": 24,
+        "contribs": 2750
+      },
+      {
+        "d": "2027-01-02",
         "rank": 24,
         "contribs": 2750
       }
